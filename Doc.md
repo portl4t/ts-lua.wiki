@@ -99,3 +99,8 @@ Sometimes we want to receive parameters and process them in the script, we shoul
 > map http://a.x.cn/ http://b.x.cn/ @plugin=/X/libtslua.so @pparam=/X/sethost.lua @pparam=a.st.cn
 
 ## TS API for Lua
+### Introduction
+The API is exposed to Lua in the form of one standard packages `ts`. This package is in the default global scope and is always available within lua script. This package can be introduced into Lua like this:
+
+    ts.say('Hello World')
+    ts.sleep(10)
