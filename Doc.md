@@ -7,7 +7,7 @@ ts-lua - Embed the Power of Lua into TrafficServer.
 * [Description](#description)
 * [TS API for Lua](#ts-api-for-lua)
     * [Introduction](#introduction)
-    * [ts.now](#ts.now)
+    * [ts.now](#tsnow)
     * [ts.debug](#tsdebug)
     * [ts.ctx](#tsctx)
     * [Remap status constants](#remap status constants)
@@ -129,7 +129,9 @@ The API is exposed to Lua in the form of one standard packages `ts`. This packag
     ts.say('Hello World')
     ts.sleep(10)
 
-### ts.now
+[TOP](#table-of-contents)
+
+## ts.now
 **syntax:** *val = ts.now()*
 
 **context:** global
@@ -138,5 +140,6 @@ The API is exposed to Lua in the form of one standard packages `ts`. This packag
 
 Here is an example:
 
-    local nt = ts.now()
+    local nt = ts.now()  -- 1395221053
 
+[TOP](#table-of-contents)
