@@ -17,11 +17,11 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_request.set_method](#tsclient_requestset_method)
     * [ts.client_request.get_version](#tsclient_requestget_version)
     * [ts.client_request.set_version](#tsclient_requestset_version)
-    * [ts.client_request.get_url](#tsclient_requestget_url)
     * [ts.client_request.get_uri](#tsclient_requestget_uri)
     * [ts.client_request.set_uri](#tsclient_requestset_uri)
     * [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
     * [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
+    * [ts.client_request.get_url](#tsclient_requestget_url)
     * [ts.client_request.header.HEADER](#tsclient_requestheaderHEADER)
     * [ts.client_request.client_addr.get_addr](#tsclient_requestclient_addrget_addr)
     * [ts.client_request.get_url_host](#tsclient_requestget_url_host)
@@ -190,7 +190,7 @@ Here is an example:
 
 The debug tag is **ts_lua** and we should write this in records.config:
 
-    CONFIG proxy.config.diags.debug.tags STRING ts_lua
+> CONFIG proxy.config.diags.debug.tags STRING ts_lua
 
 [TOP](#table-of-contents)
 
@@ -278,6 +278,136 @@ Then the client will get the response like this :
     F-Header: foo
     Connection: Keep-Alive
     ...
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_method
+**syntax:** *ts.client_request.get_method()*
+
+**context:** do_remap or later
+
+**description:** This function can be used to retrieve the current request's method name. String like "GET" or "POST" is returned.
+
+See also [ts.client_request.set_method](#tsclient_requestset_method)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_method
+**syntax:** *ts.client_request.set_method()*
+
+**context:** do_remap
+
+**description:** This function can be used to override the current request's method with METHOD_NAME.
+
+See also [ts.client_request.get_method](#tsclient_requestget_method)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_version
+**syntax:** *ver = ts.client_request.get_version()*
+
+**context:** do_remap or later
+
+**description:** Return the http version string of the client request.
+
+Current possible values are 1.0, 1.1, and 0.9.
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_version
+**syntax:** *ts.client_request.set_version(VERSION_STR)*
+
+**context:** do_remap or later
+
+**description:** Set the http version of the client request with the VERSION_STR
+
+    ts.client_request.set_version('1.0')
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_uri
+**syntax:** *ts.client_request.get_uri()*
+
+**context:** do_remap or later
+
+**description:** This function can be used to retrieve the request's path.
+
+    function do_remap()
+        local uri = ts.client_request.get_uri()
+        print(uri)
+    end
+
+Then `GET /st?a=1` will yield the output:
+
+    /st
+
+See also [ts.client_request.set_uri](#tsclient_requestset_uri)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_uri
+**syntax:** *ts.client_request.set_uri(PATH)*
+
+**context:** do_remap
+
+**description:** This function can be used to override the request's path.
+
+The PATH argument must be a Lua string and starts with `/`
+
+See also [ts.client_request.get_uri](#tsclient_requestget_uri)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_uri_args
+**syntax:** *ts.client_request.get_uri_args()*
+
+**context:** do_remap or later
+
+**description:** This function can be used to retrieve the request's query string.
+
+    function do_remap()
+        local query = ts.client_request.get_uri_args()
+        print(query)
+    end
+
+Then `GET /st?a=1&b=2` will yield the output:
+
+    a=1&b=2
+
+See also [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_uri_args
+**syntax:** *ts.client_request.set_uri_args(QUERY_STRING)*
+
+**context:** do_remap
+
+**description:** This function can be used to override the request's query string.
+
+    ts.client_request.set_uri_args('n=6&p=7')
+
+See also [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_url
+**syntax:** *ts.client_request.get_url()*
+
+**context:** do_remap
+
+**description:** This function can be used to retrieve the whole request's url.
+
+Here is an example:
+
+    function do_remap()
+        local url = ts.client_request.get_url()
+        print(url)
+    end
+
+Then `GET /st?a=1&b=2 HTTP/1.1\r\nHost: a.tbcdn.cn\r\n...` will yield the output:
+
+    http://a.tbcdn.cn/st?a=1&b=2
 
 [TOP](#table-of-contents)
 
