@@ -9,10 +9,10 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [Introduction](#introduction)
     * [ts.now](#tsnow)
     * [ts.debug](#tsdebug)
-    * [ts.ctx](#tsctx)
     * [Remap status constants](#remap-status-constants)
     * [ts.hook](#tshook)
     * [Hook point constants](#hook-point-constants)
+    * [ts.ctx](#tsctx)
     * [ts.client_request.get_method](#tsclient_requestget_method)
     * [ts.client_request.set_method](#tsclient_requestset_method)
     * [ts.client_request.get_version](#tsclient_requestget_version)
@@ -174,6 +174,110 @@ The API is exposed to Lua in the form of one standard packages `ts`. This packag
 Here is an example:
 
     local nt = ts.now()  -- 1395221053
+
+[TOP](#table-of-contents)
+
+## ts.debug
+**syntax:** *ts.debug(MESSAGE)*
+
+**context:** global
+
+**description**: Log the MESSAGE to traffic.out if debug is enabled.
+
+Here is an example:
+
+       ts.debug('I am in do_remap now.')
+
+The debug tag is **ts_lua** and we should write this in records.config:
+
+    CONFIG proxy.config.diags.debug.tags STRING ts_lua
+
+[TOP](#table-of-contents)
+
+## Remap status constants
+**context:** do_remap
+
+    TS_LUA_REMAP_NO_REMAP (0)
+    TS_LUA_REMAP_DID_REMAP (1)
+    TS_LUA_REMAP_NO_REMAP_STOP (2)
+    TS_LUA_REMAP_DID_REMAP_STOP (3)
+    TS_LUA_REMAP_ERROR (-1)
+
+These constants are usually used as return value of do_remap function.
+
+[TOP](#table-of-contents)
+
+## ts.hook
+**syntax:** *ts.hook(HOOK_POINT, FUNCTION)*
+
+**context:** do_remap or later
+
+**description**: Hooks are points in http transaction processing where we can step in and do some work. FUNCTION will be called when the http transaction steps in to HOOK_POINT.
+
+Here is an example:
+
+    function send_response()
+        s.client_response.header['SHE'] = 'belief'
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    end
+
+Then the client will get the response like this :
+
+    HTTP/1.1 200 OK
+    Content-Type: text/html
+    Server: ATS/3.2.0
+    SHE: belief
+    Connection: Keep-Alive
+    ...
+
+[TOP](#table-of-contents)
+
+## Hook point constants
+**context:** do_remap or later
+
+    TS_LUA_HOOK_POST_REMAP
+    TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE
+    TS_LUA_HOOK_SEND_REQUEST_HDR
+    TS_LUA_HOOK_READ_RESPONSE_HDR
+    TS_LUA_HOOK_SEND_RESPONSE_HDR
+    TS_LUA_REQUEST_TRANSFORM
+    TS_LUA_RESPONSE_TRANSFORM
+
+These constants are usually used in ts.hook method call.
+
+[TOP](#table-of-contents)
+
+## ts.ctx
+**syntax:** *ts.ctx[KEY]*
+
+**context:** do_remap or later
+
+**description:** This table can be used to store per-request Lua context data and has a life time identical to the current request.
+
+Here is an example:
+
+    function send_response()
+        ts.client_response.header['F-Header'] = ts.ctx['hdr']
+        return 0
+    end
+
+    function do_remap()
+        ts.ctx['hdr'] = 'foo'
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+        return 0
+    end
+
+Then the client will get the response like this :
+
+    HTTP/1.1 200 OK
+    Content-Type: text/html
+    Server: ATS/3.2.0
+    F-Header: foo
+    Connection: Keep-Alive
+    ...
 
 [TOP](#table-of-contents)
 
