@@ -286,7 +286,7 @@ Then the client will get the response like this :
 
 **context:** do_remap or later
 
-**description:** This function can be used to retrieve the current request's method name. String like "GET" or "POST" is returned.
+**description:** This function can be used to retrieve the current client request's method name. String like "GET" or "POST" is returned.
 
 See also [ts.client_request.set_method](#tsclient_requestset_method)
 
@@ -297,7 +297,7 @@ See also [ts.client_request.set_method](#tsclient_requestset_method)
 
 **context:** do_remap
 
-**description:** This function can be used to override the current request's method with METHOD_NAME.
+**description:** This function can be used to override the current client request's method with METHOD_NAME.
 
 See also [ts.client_request.get_method](#tsclient_requestget_method)
 
@@ -330,7 +330,7 @@ Current possible values are 1.0, 1.1, and 0.9.
 
 **context:** do_remap or later
 
-**description:** This function can be used to retrieve the request's path.
+**description:** This function can be used to retrieve the client request's path.
 
 Here is an example:
 
@@ -352,7 +352,7 @@ See also [ts.client_request.set_uri](#tsclient_requestset_uri)
 
 **context:** do_remap
 
-**description:** This function can be used to override the request's path.
+**description:** This function can be used to override the client request's path.
 
 The PATH argument must be a Lua string and starts with `/`
 
@@ -365,7 +365,7 @@ See also [ts.client_request.get_uri](#tsclient_requestget_uri)
 
 **context:** do_remap or later
 
-**description:** This function can be used to retrieve the request's query string.
+**description:** This function can be used to retrieve the client request's query string.
 
 Here is an example:
 
@@ -387,7 +387,7 @@ See also [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
 
 **context:** do_remap
 
-**description:** This function can be used to override the request's query string.
+**description:** This function can be used to override the client request's query string.
 
     ts.client_request.set_uri_args('n=6&p=7')
 
@@ -400,7 +400,7 @@ See also [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
 
 **context:** do_remap
 
-**description:** This function can be used to retrieve the whole request's url.
+**description:** This function can be used to retrieve the whole client request's url.
 
 Here is an example:
 
