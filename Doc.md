@@ -7,6 +7,11 @@ ts-lua - Embed the Power of Lua into TrafficServer.
 * [Description](#description)
 * [TS API for Lua](#ts-api-for-lua)
     * [Introduction](#introduction)
+    * [ts.now](#ts.now)
+    * [ts.debug](#ts.debug)
+    * [ts.ctx](#ts.ctx)
+    * [Remap status constants](#remap status constants)
+    * [Introduction](#introduction)
 * [Todo](#todo)
 * [See Also](#see-also)
 
@@ -104,3 +109,15 @@ The API is exposed to Lua in the form of one standard packages `ts`. This packag
 
     ts.say('Hello World')
     ts.sleep(10)
+
+### ts.now
+**syntax:** *val = ts.now()*
+
+**context:** global
+
+**description:** This function returns the time since the Epoch (00:00:00 UTC, January 1, 1970), measured in seconds.
+
+Here is an example:
+
+    local nt = ts.now()
+
