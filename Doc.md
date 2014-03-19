@@ -246,7 +246,7 @@ Then the client will get the response like this :
     TS_LUA_REQUEST_TRANSFORM
     TS_LUA_RESPONSE_TRANSFORM
 
-These constants are usually used in ts.hook method call.
+These constants are usually used in [ts.hook](#tshook) method call.
 
 [TOP](#table-of-contents)
 
@@ -332,6 +332,8 @@ Current possible values are 1.0, 1.1, and 0.9.
 
 **description:** This function can be used to retrieve the request's path.
 
+Here is an example:
+
     function do_remap()
         local uri = ts.client_request.get_uri()
         print(uri)
@@ -364,6 +366,8 @@ See also [ts.client_request.get_uri](#tsclient_requestget_uri)
 **context:** do_remap or later
 
 **description:** This function can be used to retrieve the request's query string.
+
+Here is an example:
 
     function do_remap()
         local query = ts.client_request.get_uri_args()
