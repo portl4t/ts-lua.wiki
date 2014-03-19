@@ -10,7 +10,33 @@ ts-lua - Embed the Power of Lua into TrafficServer.
     * [ts.now](#tsnow)
     * [ts.debug](#tsdebug)
     * [ts.ctx](#tsctx)
-    * [Remap status constants](#remap status constants)
+    * [Remap status constants](#remap-status-constants)
+    * [ts.hook](#tshook)
+    * [Hook point constants](#hook-point-constants)
+    * [ts.client_request.get_method](#tsclient_requestget_method)
+    * [ts.client_request.set_method](#tsclient_requestset_method)
+    * [ts.client_request.get_version](#tsclient_requestget_version)
+    * [ts.client_request.set_version](#tsclient_requestset_version)
+    * [ts.client_request.get_url](#tsclient_requestget_url)
+    * [ts.client_request.get_uri](#tsclient_requestget_uri)
+    * [ts.client_request.set_uri](#tsclient_requestset_uri)
+    * [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
+    * [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
+    * [ts.client_request.header.HEADER](#tsclient_requestheaderHEADER)
+    * [ts.client_request.client_addr.get_addr](#tsclient_requestclient_addrget_addr)
+    * [ts.client_request.get_url_host](#tsclient_requestget_url_host)
+    * [ts.client_request.set_url_host](#tsclient_requestset_url_host)
+    * [ts.client_request.get_url_port](#tsclient_requestget_url_port)
+    * [ts.client_request.set_url_port](#tsclient_requestset_url_port)
+    * [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme)
+    * [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
+    * [ts.http.set_cache_url](#tshttpset_cache_url)
+    * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
+    * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
+    * [ts.http.set_resp](#tshttpset_resp)
+    * [ts.http.redirect](#tshttpredirect)
+    * [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
+    * [Http cache lookup status constants](#http-cache-lookup-status-constants)
     * [ts.http.config_int_set](#tshttpconfig_int_set)
     * [ts.http.config_int_get](#tshttpconfig_int_get)
     * [ts.http.config_float_set](#tshttpconfig_float_set)
@@ -30,6 +56,9 @@ ts-lua - Embed the Power of Lua into TrafficServer.
     * [ts.sha1_bin](#tssha1_bin)
     * [ts.intercept](#tsintercept)
     * [ts.server_intercept](#tsserver_intercept)
+    * [ts.say](#tssay)
+    * [ts.flush](#tsflush)
+    * [ts.sleep](#tssleep)
     * [Introduction](#introduction)
 * [Todo](#todo)
 * [See Also](#see-also)
@@ -113,6 +142,8 @@ This document describes ts-lua [v0.1.0](https://github.com/portl4t/ts-lua/tags) 
         return 0
     end
 
+[TOP](#table-of-contents)
+
 ## Description
 This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffic Server. This module acts as remap plugin of Traffic Server, so we should realize **'do_remap'** function in each lua script. We can write this in remap.config:
 
@@ -143,3 +174,4 @@ Here is an example:
     local nt = ts.now()  -- 1395221053
 
 [TOP](#table-of-contents)
+
