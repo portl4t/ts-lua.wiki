@@ -1301,3 +1301,61 @@ See also [ts.http.set_resp](#tshttpset_resp)
 
 [TOP](#table-of-contents)
 
+## ts.http.resp_cache_transformed
+**syntax:** *ts.http.resp_cache_transformed(BOOL)*
+
+**context:** do_remap or later
+
+**description**: This function can be used to tell trafficserver whether to cache the transformed data.
+
+Here is an example:
+
+    function upper_transform(data, eos)
+        if eos == 1 then
+            return string.upper(data)..'S.H.E.\n', eos
+        else
+            return string.upper(data), eos
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+        ts.http.resp_cache_transformed(0)
+        return 0
+    end
+
+This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
+
+See also [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
+
+[TOP](#table-of-contents)
+
+## ts.http.resp_cache_untransformed
+**syntax:** *ts.http.resp_cache_untransformed(BOOL)*
+
+**context:** do_remap or later
+
+**description**: This function can be used to tell trafficserver whether to cache the untransformed data.
+
+Here is an example:
+
+    function upper_transform(data, eos)
+        if eos == 1 then
+            return string.upper(data)..'S.H.E.\n', eos
+        else
+            return string.upper(data), eos
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+        ts.http.resp_cache_untransformed(1)
+        return 0
+    end
+
+This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
+
+See also [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
+
+[TOP](#table-of-contents)
+
