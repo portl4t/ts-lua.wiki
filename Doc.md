@@ -1359,3 +1359,323 @@ See also [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
 
 [TOP](#table-of-contents)
 
+## ts.re.match
+**syntax:** *captures = ts.re.match(subject, regex, options?)*
+
+**context:** *do_remap or later*
+
+**description**: Matches a compiled regular expression `regex` against a given `subject` string.
+When a match is found, a Lua table `captures` is returned. If no match is found, `nil` will be returned.
+
+Here is an example:
+
+    function do_remap()
+        local captures = ts.re.match('<name>ZhanNaiZhen</name>', '<(.*)>(.*)<(.*)>')
+        if captures then
+            -- captures[0] == "name"
+            -- captures[1] == "ZhanNaiZhen"
+            -- captures[2] == "/name"
+        end
+    end
+
+Specify "options" to control how the match operation will be performed. The following option characters are supported:
+
+    a             anchored mode
+
+    i             Do caseless matching
+
+    m             multi-line mode (^ and $ match newlines within data)
+
+    u             Invert greediness of quantifiers
+
+    s             . matches anything including NL
+
+    x             Ignore white space and # comments
+
+    d             $ not to match newline at end
+
+[TOP](#table-of-contents)
+
+## ts.md5
+**syntax:** *digest = ts.md5(str)*
+
+**context:** global
+
+**description:** Returns the hexadecimal representation of the MD5 digest of the `str` argument.
+
+Here is an example:
+
+    function do_remap()
+        uri = ts.client_request.get_uri()
+        print(uri)              -- /foo
+        print(ts.md5(uri))      -- 1effb2475fcfba4f9e8b8a1dbc8f3caf
+    end
+
+See also [ts.md5_bin](#tsmd5_bin)
+
+[TOP](#table-of-contents)
+
+## ts.md5_bin
+**syntax:** *digest = ts.md5_bin(str)*
+
+**context:** global
+
+**description:** Returns the binary form of the MD5 digest of the `str` argument.
+
+Here is an example:
+
+    function do_remap()
+        uri = ts.client_request.get_uri()
+        bin = ts.md5_bin(uri)
+    end
+
+See also [ts.md5](#tsmd5)
+
+[TOP](#table-of-contents)
+
+## ts.sha1
+**syntax:** *digest = ts.sha1(str)*
+
+**context:** global
+
+**description:** Returns the hexadecimal representation of the SHA-1 digest of the `str` argument.
+
+Here is an example:
+
+    function do_remap()
+        uri = ts.client_request.get_uri()
+        print(uri)              -- /foo
+        print(ts.sha1(uri))     -- 6dbd548cc03e44b8b44b6e68e56255ce4273ae49
+    end
+
+See also [ts.sha1_bin](#tssha1_bin)
+
+[TOP](#table-of-contents)
+
+## ts.sha1_bin
+**syntax:** *digest = ts.sha1_bin(str)*
+
+**context:** global
+
+**description:** Returns the binary form of the SHA-1 digest of the `str` argument.
+
+Here is an example:
+
+    function do_remap()
+        uri = ts.client_request.get_uri()
+        bin = ts.sha1_bin(uri)
+    end
+
+See also [ts.sha1](#tssha1)
+
+[TOP](#table-of-contents)
+
+## ts.intercept
+**syntax:** *ts.intercept(FUNCTION)*
+
+**context:** do_remap
+
+**description:** Intercepts the client request and processes it in FUNCTION.
+
+We should construct the response for the client request, and the request will not be processed by other modules, like hostdb, cache, origin server...
+
+Here is an example:
+
+    require 'os'
+
+    function send_data()
+        local nt = os.time()..' Zheng.\n'
+        local resp =  'HTTP/1.0 200 OK\r\n' ..
+                      'Server: ATS/3.2.0\r\n' ..
+                      'Content-Type: text/plain\r\n' ..
+                      'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
+                      'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+                      'Connection: keep-alive\r\n' ..
+                      'Cache-Control: max-age=7200\r\n' ..
+                      'Accept-Ranges: bytes\r\n\r\n' ..
+                      nt
+        ts.say(resp)
+    end
+
+    function do_remap()
+        ts.http.intercept(send_data)
+        return 0
+    end
+
+Then we will get the response like this:
+
+    HTTP/1.1 200 OK
+    Server: ATS/5.0.0
+    Content-Type: text/plain
+    Content-Length: 18
+    Last-Modified: Tue, 18 Mar 2014 08:23:12 GMT
+    Cache-Control: max-age=7200
+    Accept-Ranges: bytes
+    Date: Tue, 18 Mar 2014 12:23:12 GMT
+    Age: 0
+    Connection: keep-alive
+
+    1395145392 Zheng.
+
+See also [ts.server_intercept](#tsserver_intercept)
+
+[TOP](#table-of-contents)
+
+## ts.say
+**syntax:** *ts.say(data)*
+
+**context:** *intercept or server_intercept*
+
+**description:** Write response to ATS within intercept or server_intercept.
+
+See also [ts.intercept](#tsintercept)
+
+[TOP](#table-of-contents)
+
+## ts.flush
+**syntax:** *ts.flush()*
+
+**context:** *intercept or server_intercept*
+
+**description:** Flushes the output to ATS within intercept or server_intercept.
+
+In synchronous mode, the function will not return until all output data has been written into the system send buffer. Note that using the Lua coroutine mechanism means that this function does not block the ATS event loop even in the synchronous mode.
+
+Here is an example:
+
+    require 'os'
+
+    function send_data()
+        ss = 'wo ai yu ye hua\n'
+        local resp =  'HTTP/1.0 200 OK\r\n' ..
+                      'Server: ATS/3.2.0\r\n' ..
+                      'Content-Type: text/plain\r\n' ..
+                      'Content-Length: ' .. string.format('%d', 5*string.len(ss)) .. '\r\n' ..
+                      'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+                      'Connection: keep-alive\r\n' ..
+                      'Cache-Control: max-age=7200\r\n' ..
+                      'Accept-Ranges: bytes\r\n\r\n'
+        ts.say(resp)
+        for i=1, 5 do
+            ts.say(ss)
+            ts.flush()
+        end
+    end
+
+    function do_remap()
+        ts.http.intercept(send_data)
+        return 0
+    end
+
+We will get the response like this:
+
+    HTTP/1.1 200 OK
+    Server: ATS/5.0.0
+    Content-Type: text/plain
+    Content-Length: 80
+    Last-Modified: Tue, 18 Mar 2014 08:38:29 GMT
+    Cache-Control: max-age=7200
+    Accept-Ranges: bytes
+    Date: Tue, 18 Mar 2014 12:38:29 GMT
+    Age: 0
+    Connection: keep-alive
+
+    wo ai yu ye hua
+    wo ai yu ye hua
+    wo ai yu ye hua
+    wo ai yu ye hua
+    wo ai yu ye hua
+
+[TOP](#table-of-contents)
+
+## ts.sleep
+**syntax:** *ts.sleep(sec)*
+
+**context:** *intercept or server_intercept*
+
+**description:** Sleeps for the specified seconds without blocking.
+
+Behind the scene, this method makes use of the ATS event model.
+
+Here is an example:
+
+    require 'os'
+
+    function send_data()
+        local nt = os.time()..' Zheng.\n'
+        local resp =  'HTTP/1.0 200 OK\r\n' ..
+                      'Server: ATS/3.2.0\r\n' ..
+                      'Content-Type: text/plain\r\n' ..
+                      'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n\r\n' ..
+                      nt
+        ts.sleep(3)
+        ts.say(resp)
+    end
+
+    function do_remap()
+        ts.http.intercept(send_data)
+        return 0
+    end
+
+[TOP](#table-of-contents)
+
+## ts.server_intercept
+**syntax:** *ts.server_intercept(FUNCTION)*
+
+**context:** do_remap
+
+**description:** Intercepts the server request and acts as the origin server.
+
+We should construct the response for the server request, so the request will be processed within FUNCTION in case of miss for the cache.
+
+Here is an example:
+
+    require 'os'
+
+    function send_data()
+        local nt = os.time()..' Zheng.\n'
+        local resp =  'HTTP/1.0 200 OK\r\n' ..
+                      'Server: ATS/3.2.0\r\n' ..
+                      'Content-Type: text/plain\r\n' ..
+                      'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
+                      'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+                      'Connection: keep-alive\r\n' ..
+                      'Cache-Control: max-age=7200\r\n' ..
+                      'Accept-Ranges: bytes\r\n\r\n' ..
+                      nt
+        ts.say(resp)
+    end
+
+    function do_remap()
+        ts.http.server_intercept(send_data)
+        return 0
+    end
+
+Then we will get the response like this:
+
+    HTTP/1.1 200 OK
+    Server: ATS/5.0.0
+    Content-Type: text/plain
+    Content-Length: 18
+    Last-Modified: Tue, 18 Mar 2014 08:23:12 GMT
+    Cache-Control: max-age=7200
+    Accept-Ranges: bytes
+    Date: Tue, 18 Mar 2014 12:23:12 GMT
+    Age: 1890
+    Connection: keep-alive
+
+    1395145392 Zheng.
+
+See also [ts.intercept](#tsintercept)
+
+[TOP](#table-of-contents)
+
+
+## Todo
+* ts.fetch
+* ts.cache_xxx
+
+## See Also
+* [ts-fetcher](#https://github.com/portl4t/ts-fetcher)
+* [ts-gzip](#https://github.com/portl4t/ts-gzip)
+
