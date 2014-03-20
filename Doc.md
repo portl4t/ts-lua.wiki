@@ -228,7 +228,7 @@ The debug tag is **ts_lua** and we should write this in records.config:
 
 These constants are usually used as return value of do_remap function.
 
-See also [ts.client_request.get_url_host](#tsclient_requestget_url_host)
+See also [ts.client_request.set_url_host](#tsclient_requestset_url_host)
 
 [TOP](#table-of-contents)
 
