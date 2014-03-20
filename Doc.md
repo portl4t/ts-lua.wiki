@@ -40,6 +40,12 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.cached_response.get_version](#tscached_responseget_version)
     * [ts.cached_response.header.HEADER](#tscached_responseheaderheader)
     * [ts.cached_response.get_headers](#tscached_responseget_headers)
+    * [ts.server_request.get_uri](#tsserver_requestget_uri)
+    * [ts.server_request.set_uri](#tsserver_requestset_uri)
+    * [ts.server_request.get_uri_args](#tsserver_requestget_uri_args)
+    * [ts.server_request.set_uri_args](#tsserver_requestset_uri_args)
+    * [ts.server_request.header.HEADER](#tsserver_requestheaderheader)
+    * [ts.server_request.get_headers](#tsserver_requestget_headers)
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.http.config_int_set](#tshttpconfig_int_set)
@@ -433,7 +439,7 @@ Then `GET /st?a=1&b=2 HTTP/1.1\r\nHost: a.tbcdn.cn\r\n...` will yield the output
 
 **context:** do_remap or later
 
-**description:** Set, add to, clear or get the current request's HEADER.
+**description:** Set, add to, clear or get the current client request's HEADER.
 
 Here is an example:
 
@@ -828,4 +834,116 @@ See also [ts.cached_response.header.HEADER](#tscached_responseheaderheader)
 
 [TOP](#table-of-contents)
 
+
+## ts.server_request.get_uri
+**syntax:** *ts.server_request.get_uri()*
+
+**context:** function @ TS_LUA_HOOK_SEND_REQUEST_HDR hook point or later
+
+**description:** This function can be used to retrieve the server request's path.
+
+Here is an example:
+
+    function send_request()
+        local uri = ts.server_request.get_uri()
+        print(uri)
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+        return 0
+    end
+
+Then `GET /am.txt?a=1` will yield the output:
+
+    /am.txt
+
+See also [ts.server_request.set_uri](#tsserver_requestset_uri)
+
+[TOP](#table-of-contents)
+
+## ts.server_request.set_uri
+**syntax:** *ts.server_request.set_uri(PATH)*
+
+**context:** function @ TS_LUA_HOOK_SEND_REQUEST_HDR hook point
+
+**description:** This function can be used to override the server request's path.
+
+The PATH argument must be a Lua string and starts with `/`
+
+See also [ts.server_request.get_uri](#tsserver_requestget_uri)
+
+[TOP](#table-of-contents)
+
+## ts.server_request.get_uri_args
+**syntax:** *ts.server_request.get_uri_args()*
+
+**context:** function @ TS_LUA_HOOK_SEND_REQUEST_HDR hook point or later
+
+**description:** This function can be used to retrieve the server request's query string.
+
+Here is an example:
+
+    function send_request()
+        local query = ts.server_request.get_uri_args()
+        print(query)
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+        return 0
+    end
+
+Then `GET /st?a=1&b=2` will yield the output:
+
+    a=1&b=2
+
+See also [ts.server_request.set_uri_args](#tsserver_requestset_uri_args)
+
+[TOP](#table-of-contents)
+
+## ts.server_request.set_uri_args
+**syntax:** *ts.server_request.set_uri_args(QUERY_STRING)*
+
+**context:** function @ TS_LUA_HOOK_SEND_REQUEST_HDR hook point
+
+**description:** This function can be used to override the server request's query string.
+
+    ts.server_request.set_uri_args('n=6&p=7')
+
+See also [ts.server_request.get_uri_args](#tsserver_requestget_uri_args)
+
+[TOP](#table-of-contents)
+
+## ts.server_request.header.HEADER
+**syntax:** *ts.server_request.header.HEADER = VALUE*
+
+**syntax:** *ts.server_request.header[HEADER] = VALUE*
+
+**syntax:** *VALUE = ts.server_request.header.HEADER*
+
+**context:** function @ TS_LUA_HOOK_SEND_REQUEST_HDR hook point or later
+
+**description:** Set, add to, clear or get the current server request's HEADER.
+
+Here is an example:
+
+    function send_request()
+        local ua = ts.server_request.header['User-Agent']
+        print(ua)
+        ts.server_request.header['Accept-Encoding'] = 'gzip'
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+        return 0
+    end
+
+Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Agent: Mozilla/5.0\r\n...` will yield the output:
+
+`Mozilla/5.0`
+
+See also [ts.server_request.get_headers](#tsserver_requestget_headers)
+
+[TOP](#table-of-contents)
 
