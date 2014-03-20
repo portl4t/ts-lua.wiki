@@ -1675,7 +1675,10 @@ See also [ts.intercept](#tsintercept)
 * ts.fetch
 * ts.cache_xxx
 
+[TOP](#table-of-contents)
+
 ## See Also
-* [ts-fetcher](#https://github.com/portl4t/ts-fetcher)
-* [ts-gzip](#https://github.com/portl4t/ts-gzip)
+* [ts-fetcher](https://github.com/portl4t/ts-fetcher) http fetcher for ats, implement as plugin with c
+
+[TOP](#table-of-contents)
 
