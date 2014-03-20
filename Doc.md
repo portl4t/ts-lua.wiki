@@ -1255,13 +1255,14 @@ We will get the output:
     Last-Modified: Mon, 19 Aug 2013 14:25:55 GMT
     Connection: keep-alive
     Cache-Control: max-age=14400
+    Age: 2641
     Accept-Ranges: bytes
 
 See also [ts.client_response.header.HEADER](#tsclient_responseheaderheader)
 
 [TOP](#table-of-contents)
 
-## ts.client_response.set_error_resp](#tsclient_responseset_error_resp)
+## ts.client_response.set_error_resp
 **syntax:** *ts.client_response.set_error_resp(CODE, BODY)*
 
 **context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point.
