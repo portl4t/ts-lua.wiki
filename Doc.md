@@ -23,6 +23,7 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
     * [ts.client_request.get_url](#tsclient_requestget_url)
     * [ts.client_request.header.HEADER](#tsclient_requestheaderheader)
+    * [ts.client_request.get_headers](#tsclient_requestget_headers)
     * [ts.client_request.client_addr.get_addr](#tsclient_requestclient_addrget_addr)
     * [ts.client_request.get_url_host](#tsclient_requestget_url_host)
     * [ts.client_request.set_url_host](#tsclient_requestset_url_host)
@@ -35,6 +36,10 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.http.redirect](#tshttpredirect)
     * [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
     * [Http cache lookup status constants](#http-cache-lookup-status-constants)
+    * [ts.cached_response.get_status](#tscached_responseget_status)
+    * [ts.cached_response.get_version](#tscached_responseget_version)
+    * [ts.cached_response.header.HEADER](#tscached_responseheaderheader)
+    * [ts.cached_response.get_headers](#tscached_responseget_headers)
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.http.config_int_set](#tshttpconfig_int_set)
@@ -438,9 +443,37 @@ Here is an example:
         ts.client_request.header['Host'] = 'a.tbcdn.cn'
     end
 
-Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Aget: Mozilla/5.0\r\n...` will yield the output:
+Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Agent: Mozilla/5.0\r\n...` will yield the output:
 
 `Mozilla/5.0`
+
+See also [ts.client_request.get_headers](#tsclient_requestget_headers)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_headers
+**syntax:** *ts.client_request.get_headers()*
+
+**context:** do_remap or later
+
+**description:** Returns a Lua table holding all the headers for the current client request.
+
+Here is an example:
+
+    function do_remap()
+        hdrs = ts.client_request.get_headers()
+        for k, v in pairs(hdrs) do
+            print(k..': '..v)
+        end
+    end
+
+Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Aget: Mozilla/5.0\r\nAccept: */*` will yield the output:
+
+    Host: b.tb.cn
+    User-Agent: Mozilla/5.0
+    Accept: */*
+
+See also [ts.client_request.header.HEADER](#tsclient_requestheaderheader)
 
 [TOP](#table-of-contents)
 
@@ -667,7 +700,6 @@ Here is an example:
         else
             print('not hit')
         end
-
     end
 
     function do_remap()
@@ -690,4 +722,110 @@ See also [Http cache lookup status constants](#http-cache-lookup-status-constant
 See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
 
 [TOP](#table-of-contents)
+
+## ts.cached_response.get_status
+**syntax:** *status = ts.cached_response.get_status()*
+
+**context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point or later
+
+***description:* This function can be used to retrieve the status code of the cached response. A Lua number will be returned.
+
+Here is an example:
+
+    function cache_lookup()
+        local cache_status = ts.http.get_cache_lookup_status()
+        if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+            code = ts.cached_response.get_status()
+            print(code)         -- 200
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+        return 0
+    end
+
+[TOP](#table-of-contents)
+
+## ts.cached_response.get_version
+**syntax:** *ver = ts.cached_response.get_version()*
+
+**context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point or later
+
+**description:** Return the http version string of the cached response.
+
+Current possible values are 1.0, 1.1, and 0.9.
+
+See also [ts.client_request.get_version](#tsclient_requestget_version)
+
+[TOP](#table-of-contents)
+
+## ts.cached_response.header.HEADER
+**syntax:** *VALUE = ts.cached_response.header.HEADER*
+
+**syntax:** *VALUE = ts.cached_response.header[HEADER]*
+
+**context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point or later
+
+**description:** get the current cached response's HEADER.
+
+Here is an example:
+
+    function cache_lookup()
+        local status = ts.http.get_cache_lookup_status()
+        if status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+            local ct = ts.cached_response.header['Content-Type']
+            print(ct)         -- text/plain
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+        return 0
+    end
+
+See also [ts.cached_response.get_headers](#tscached_responseget_headers)
+
+[TOP](#table-of-contents)
+
+## ts.cached_response.get_headers
+**syntax:** *ts.cached_response.get_headers()*
+
+**context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point or later
+
+**description:** Returns a Lua table holding all the headers for the current cached response.
+
+Here is an example:
+
+    function cache_lookup()
+        local status = ts.http.get_cache_lookup_status()
+        if status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+            hdrs = ts.cached_response.get_headers()
+            for k, v in pairs(hdrs) do
+                print(k..': '..v)
+            end
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+        return 0
+    end
+
+We will get the output:
+
+    Connection: keep-alive
+    Content-Type: text/plain
+    Date: Thu, 20 Mar 2014 06:12:20 GMT
+    Cache-Control: max-age=864000
+    Last-Modified: Sun, 19 May 2013 13:22:01 GMT
+    Accept-Ranges: bytes
+    Content-Length: 15
+    Server: ATS/5.0.0
+
+
+See also [ts.cached_response.header.HEADER](#tscached_responseheaderheader)
+
+[TOP](#table-of-contents)
+
 
