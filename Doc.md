@@ -46,6 +46,19 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.server_request.set_uri_args](#tsserver_requestset_uri_args)
     * [ts.server_request.header.HEADER](#tsserver_requestheaderheader)
     * [ts.server_request.get_headers](#tsserver_requestget_headers)
+    * [ts.server_response.get_status](#tsserver_responseget_status)
+    * [ts.server_response.set_status](#tsserver_responseset_status)
+    * [ts.server_response.get_version](#tsserver_responseget_version)
+    * [ts.server_response.set_version](#tsserver_responseset_version)
+    * [ts.server_response.header.HEADER](#tsserver_responseheaderheader)
+    * [ts.server_response.get_headers](#tsserver_responseget_headers)
+    * [ts.client_response.get_status](#tsclient_responseget_status)
+    * [ts.client_response.set_status](#tsclient_responseset_status)
+    * [ts.client_response.get_version](#tsclient_responseget_version)
+    * [ts.client_response.set_version](#tsclient_responseset_version)
+    * [ts.client_response.header.HEADER](#tsclient_responseheaderheader)
+    * [ts.client_response.get_headers](#tsclient_responseget_headers)
+    * [ts.client_response.set_error_resp](#tsclient_responseset_error_resp)
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.http.config_int_set](#tshttpconfig_int_set)
@@ -70,7 +83,6 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.say](#tssay)
     * [ts.flush](#tsflush)
     * [ts.sleep](#tssleep)
-    * [Introduction](#introduction)
 * [Todo](#todo)
 * [See Also](#see-also)
 
@@ -944,6 +956,347 @@ Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Agent: Mozilla/5.0\r\n...` will 
 `Mozilla/5.0`
 
 See also [ts.server_request.get_headers](#tsserver_requestget_headers)
+
+[TOP](#table-of-contents)
+
+## ts.server_request.get_headers
+**syntax:** *ts.server_request.get_headers()*
+
+**context:** function @ TS_LUA_HOOK_SEND_REQUEST_HDR hook point or later
+
+**description:** Returns a Lua table holding all the headers for the current server request.
+
+Here is an example:
+
+    function send_request()
+        hdrs = ts.cached_response.get_headers()
+        for k, v in pairs(hdrs) do
+            print(k..': '..v)
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+        return 0
+    end
+
+We will get the output:
+
+    Host: b.tb.cn
+    User-Agent: curl/7.19.7
+    Accept: */*
+
+See also [ts.server_request.header.HEADER](#tsserver_requestheaderheader)
+
+[TOP](#table-of-contents)
+
+## ts.server_response.get_status
+**syntax:** *status = ts.server_response.get_status()*
+
+**context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point or later
+
+***description:* This function can be used to retrieve the status code of the origin server's response. A Lua number will be returned.
+
+Here is an example:
+
+    function read_response()
+        local code = ts.server_response.get_status()
+        print(code)         -- 200
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+        return 0
+    end
+
+See also [ts.server_response.set_status](#tsserver_responseset_status)
+
+[TOP](#table-of-contents)'
+
+## ts.server_response.set_status
+**syntax:** *ts.server_response.set_status(NUMBER)*
+
+**context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point
+
+***description:* This function can be used to set the status code of the origin server's response.
+
+Here is an example:
+
+    function read_response()
+        ts.server_response.set_status(404)
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+        return 0
+    end
+
+See also [ts.server_response.get_status](#tsserver_responseget_status)
+
+[TOP](#table-of-contents)'
+
+## ts.server_response.get_version
+**syntax:** *ver = ts.server_response.get_version()*
+
+**context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point or later.
+
+**description:** Return the http version string of the server response.
+
+Current possible values are 1.0, 1.1, and 0.9.
+
+[TOP](#table-of-contents)
+
+## ts.server_response.set_version
+**syntax:** *ts.server_response.set_version(VERSION_STR)*
+
+**context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point
+
+**description:** Set the http version of the server response with the VERSION_STR
+
+    ts.server_response.set_version('1.0')
+
+[TOP](#table-of-contents)
+
+## ts.server_response.header.HEADER
+**syntax:** *ts.server_response.header.HEADER = VALUE*
+
+**syntax:** *ts.server_response.header[HEADER] = VALUE*
+
+**syntax:** *VALUE = ts.server_response.header.HEADER*
+
+**context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point or later.
+
+**description:** Set, add to, clear or get the current server response's HEADER.
+
+Here is an example:
+
+    function read_response()
+        local ct = ts.server_response.header['Content-Type']
+        print(ct)
+        ts.server_response.header['Cache-Control'] = 'max-age=14400'
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+        return 0
+    end
+
+We will get the output:
+
+`text/html`
+
+See also [ts.server_response.get_headers](#tsserver_responseget_headers)
+
+[TOP](#table-of-contents)'
+
+## ts.server_response.get_headers
+**syntax:** *ts.server_response.get_headers()*
+
+**context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point or later
+
+**description:** Returns a Lua table holding all the headers for the current server response.
+
+Here is an example:
+
+    function read_response()
+        hdrs = ts.server_response.get_headers()
+        for k, v in pairs(hdrs) do
+            print(k..': '..v)
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+        return 0
+    end
+
+We will get the output:
+
+    Server: nginx/1.5.9
+    Date: Tue, 18 Mar 2014 10:12:25 GMT
+    Content-Type: text/html
+    Content-Length: 555
+    Last-Modified: Mon, 19 Aug 2013 14:25:55 GMT
+    Connection: keep-alive
+    ETag: "52122af3-22b"
+    Cache-Control: max-age=14400
+    Accept-Ranges: bytes
+
+See also [ts.server_response.header.HEADER](#tsserver_responseheaderheader)
+
+[TOP](#table-of-contents)
+
+## ts.client_response.get_status
+**syntax:** *status = ts.client_response.get_status()*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point
+
+***description:* This function can be used to retrieve the status code of the response to the client. A Lua number will be returned.
+
+Here is an example:
+
+    function send_response()
+        local code = ts.client_response.get_status()
+        print(code)         -- 200
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+        return 0
+    end
+
+See also [ts.client_response.set_status](#tsclient_responseset_status)
+
+[TOP](#table-of-contents)
+
+## ts.client_response.set_status
+**syntax:** *ts.client_response.set_status(NUMBER)*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point
+
+***description:* This function can be used to set the status code of the response to the client.
+
+Here is an example:
+
+    function send_response()
+        ts.client_response.set_status(404)
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+        return 0
+    end
+
+See also [ts.client_response.get_status](#tsclient_responseget_status)
+
+[TOP](#table-of-contents)
+
+## ts.client_response.get_version
+**syntax:** *ver = ts.client_response.get_version()*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point.
+
+**description:** Return the http version string of the response to the client.
+
+Current possible values are 1.0, 1.1, and 0.9.
+
+[TOP](#table-of-contents)
+
+## ts.client_response.set_version
+**syntax:** *ts.client_response.set_version(VERSION_STR)*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point
+
+**description:** Set the http version of the response to the client with the VERSION_STR
+
+    ts.client_response.set_version('1.0')
+
+[TOP](#table-of-contents)
+
+## ts.client_response.header.HEADER
+**syntax:** *ts.client_response.header.HEADER = VALUE*
+
+**syntax:** *ts.client_response.header[HEADER] = VALUE*
+
+**syntax:** *VALUE = ts.client_response.header.HEADER*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point.
+
+**description:** Set, add to, clear or get the current client response's HEADER.
+
+Here is an example:
+
+    function send_response()
+        local ct = ts.client_response.header['Content-Type']
+        print(ct)
+        ts.client_response.header['Cache-Control'] = 'max-age=3600'
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+        return 0
+    end
+
+We will get the output:
+
+`text/html`
+
+See also [ts.client_response.get_headers](#tsclient_responseget_headers)
+
+[TOP](#table-of-contents)
+
+## ts.client_response.get_headers
+**syntax:** *ts.client_response.get_headers()*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point.
+
+**description:** Returns a Lua table holding all the headers for the current client response.
+
+Here is an example:
+
+    function send_response()
+        hdrs = ts.client_response.get_headers()
+        for k, v in pairs(hdrs) do
+            print(k..': '..v)
+        end
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+        return 0
+    end
+
+We will get the output:
+
+    Server: ATS/5.0.0
+    Date: Tue, 18 Mar 2014 10:12:25 GMT
+    Content-Type: text/html
+    Transfer-Encoding: chunked
+    Last-Modified: Mon, 19 Aug 2013 14:25:55 GMT
+    Connection: keep-alive
+    Cache-Control: max-age=14400
+    Accept-Ranges: bytes
+
+See also [ts.client_response.header.HEADER](#tsclient_responseheaderheader)
+
+[TOP](#table-of-contents)
+
+## ts.client_response.set_error_resp](#tsclient_responseset_error_resp)
+**syntax:** *ts.client_response.set_error_resp(CODE, BODY)*
+
+**context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point.
+
+**description:** This function can be used to set the error response to the client.
+
+With this function we can jump to send error response to the client if exception exists, meanwhile we should return `-1` from the function where exception raises.
+
+Here is an example:
+
+    function send_response()
+        ts.client_response.set_error_resp(404, 'bad luck :(\n')
+    end
+
+    function cache_lookup()
+        return -1
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+        return 0
+    end
+
+We will get the response like this:
+
+    HTTP/1.1 404 Not Found
+    Date: Tue, 18 Mar 2014 11:16:00 GMT
+    Connection: keep-alive
+    Server: ATS/5.0.0
+    Content-Length: 12
+
+    bad luck :(
+
+See also [ts.http.set_resp](#tshttpset_resp)
 
 [TOP](#table-of-contents)
 
