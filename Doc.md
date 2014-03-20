@@ -22,7 +22,7 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
     * [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
     * [ts.client_request.get_url](#tsclient_requestget_url)
-    * [ts.client_request.header.HEADER](#tsclient_requestheaderHEADER)
+    * [ts.client_request.header.HEADER](#tsclient_requestheaderheader)
     * [ts.client_request.client_addr.get_addr](#tsclient_requestclient_addrget_addr)
     * [ts.client_request.get_url_host](#tsclient_requestget_url_host)
     * [ts.client_request.set_url_host](#tsclient_requestset_url_host)
@@ -203,7 +203,9 @@ The debug tag is **ts_lua** and we should write this in records.config:
     TS_LUA_REMAP_DID_REMAP_STOP (3)
     TS_LUA_REMAP_ERROR (-1)
 
-These constants are usually used as return value of do_remap function. TODO.
+These constants are usually used as return value of do_remap function.
+
+See also [ts.client_request.get_url_host](#tsclient_requestget_url_host)
 
 [TOP](#table-of-contents)
 
@@ -453,14 +455,120 @@ Here is an example:
 
     function do_remap
         ip, port, family = ts.client_request.client_addr.get_addr()
-        print(ip)
-        print(port)
-        print(family)
+        print(ip)               -- 192.168.231.17
+        print(port)             -- 17786
+        print(family)           -- 2(AF_INET)
         return 0
     end
 
-The output:
+[TOP](#table-of-contents)
 
+## ts.client_request.get_url_host
+**syntax:** *host = ts.client_request.get_url_host()*
+
+**context:** do_remap or later
+
+**description:** Return the `host` field of the request url.
+
+Here is an example:
+
+    function do_remap()
+        local url_host = ts.client_request.get_url_host()
+        print(url_host)
+    end
+
+Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
+
+    192.168.231.129
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_url_host
+**syntax:** *ts.client_request.set_url_host(str)*
+
+**context:** do_remap
+
+**description:** Set `host` field of the request url with `str`. This function is used to change the address of the origin server, and we should return TS_LUA_REMAP_DID_REMAP(_STOP) in do_remap.
+
+Here is an example:
+
+    function do_remap()
+        ts.client_request.set_url_host('192.168.231.130')
+        ts.client_request.set_url_port('80')
+        ts.client_request.set_url_scheme('http')
+        return TS_LUA_REMAP_DID_REMAP
+    end
+
+remap.config like this:
+> map http://192.168.231.129:8080/ http://192.168.231.129:9999/
+
+Then server request will connect to `192.168.231.130:80`
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_url_port
+**syntax:** *port = ts.client_request.get_url_port()*
+
+**context:** do_remap or later
+
+**description:** Return the `port` field of the request url.
+
+Here is an example:
+
+    function do_remap()
+        local url_port = ts.client_request.get_url_port()
+        print(url_port)
+    end
+
+Then Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
+
+    8080
+
+See also [ts.client_request.set_url_port](#tsclient_requestset_url_port), [ts.client_request.get_url_host](#tsclient_requestget_url_host)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_url_port
+**syntax:** *ts.client_request.set_url_port(str)*
+
+**context:** do_remap
+
+**description:** Set `port` field of the request url with `str`. This function is used to change the address of the origin server, and we should return TS_LUA_REMAP_DID_REMAP(_STOP) in do_remap.
+
+See also [ts.client_request.get_url_host](#tsclient_requestget_url_host), [ts.client_request.set_url_host](#tsclient_requestset_url_host)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.get_url_scheme
+**syntax:** *scheme = ts.client_request.get_url_scheme()*
+
+**context:** do_remap or later
+
+**description:** Return the `scheme` field of the request url.
+
+Here is an example:
+
+    function do_remap()
+        local url_scheme = ts.client_request.get_url_scheme()
+        print(url_scheme)
+    end
+
+Then Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
+
+    http
+
+See also [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
+
+[TOP](#table-of-contents)
+
+## ts.client_request.set_url_scheme
+**syntax:** *ts.client_request.set_url_scheme(str)*
+
+**context:** do_remap
+
+**description:** Set `scheme` field of the request url with `str`. This function is used to change the scheme of the server request, and we should return TS_LUA_REMAP_DID_REMAP(_STOP) in do_remap.
+
+See also [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme), [ts.client_request.set_url_host](#tsclient_requestset_url_host)
 
 [TOP](#table-of-contents)
 
