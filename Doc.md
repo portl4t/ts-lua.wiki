@@ -438,7 +438,7 @@ Here is an example:
 
 Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Aget: Mozilla/5.0\r\n...` will yield the output:
 
-    Mozilla/5.0
+`Mozilla/5.0`
 
 [TOP](#table-of-contents)
 
@@ -479,7 +479,7 @@ Here is an example:
 
 Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
 
-    192.168.231.129
+`192.168.231.129`
 
 [TOP](#table-of-contents)
 
@@ -522,7 +522,7 @@ Here is an example:
 
 Then Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
 
-    8080
+`8080`
 
 See also [ts.client_request.set_url_port](#tsclient_requestset_url_port), [ts.client_request.get_url_host](#tsclient_requestget_url_host)
 
@@ -553,9 +553,9 @@ Here is an example:
         print(url_scheme)
     end
 
-Then Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
+Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
 
-    http
+`http`
 
 See also [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
 
@@ -569,6 +569,81 @@ See also [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
 **description:** Set `scheme` field of the request url with `str`. This function is used to change the scheme of the server request, and we should return TS_LUA_REMAP_DID_REMAP(_STOP) in do_remap.
 
 See also [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme), [ts.client_request.set_url_host](#tsclient_requestset_url_host)
+
+[TOP](#table-of-contents)
+
+## ts.http.set_cache_url
+**syntax:** *ts.http.set_cache_url(KEY_URL)*
+
+**context:** do_remap
+
+**description:** This function can be used to modify the cache key for the client request.
+
+Here is an example:
+
+    function do_remap()
+        ts.http.set_cache_url('http://a.tbcdn.cn/foo')
+        return 0
+    end
+
+[TOP](#table-of-contents)
+
+## ts.http.set_resp
+**syntax:** *ts.http.set_resp(CODE, BODY)*
+
+**context:** do_remap
+
+**description:** This function can be used to set response for the client with the CODE status and BODY string.
+
+Here is an example:
+
+    function do_remap()
+        ts.http.set_resp(403, "Document access failed :)\n")
+        return 0
+    end
+
+We will get the response like this:
+
+    HTTP/1.1 403 Forbidden
+    Date: Thu, 20 Mar 2014 06:12:43 GMT
+    Connection: close
+    Server: ATS/5.0.0
+    Cache-Control: no-store
+    Content-Type: text/html
+    Content-Language: en
+    Content-Length: 27
+
+    Document access failed :)
+
+See also [ts.http.redirect](#tshttpredirect)
+
+[TOP](#table-of-contents)
+
+## [ts.http.redirect](#tshttpredirect)
+**syntax:** *ts.http.redirect(URL)*
+
+**context:** do_remap
+
+**description:** This function can be used to issue an HTTP 302 redirection to URL and we should return TS_LUA_REMAP_DID_REMAP_STOP in do_remap.
+
+Here is an example:
+
+    function do_remap()
+        ts.http.redirect('http://www.taobao.com/')
+        return TS_LUA_REMAP_DID_REMAP_STOP
+    end
+
+We will get the response like this:
+
+    HTTP/1.1 302 Redirect
+    Date: Thu, 20 Mar 2014 06:20:07 GMT
+    Connection: close
+    Server: ATS/5.0.0
+    Cache-Control: no-store
+    Content-Type: text/html; charset=utf-8
+    Content-Language: en
+    Location: http://www.taobao.com/
+    ...
 
 [TOP](#table-of-contents)
 
