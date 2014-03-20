@@ -31,12 +31,12 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme)
     * [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
     * [ts.http.set_cache_url](#tshttpset_cache_url)
-    * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
-    * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.http.set_resp](#tshttpset_resp)
     * [ts.http.redirect](#tshttpredirect)
     * [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
     * [Http cache lookup status constants](#http-cache-lookup-status-constants)
+    * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
+    * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.http.config_int_set](#tshttpconfig_int_set)
     * [ts.http.config_int_get](#tshttpconfig_int_get)
     * [ts.http.config_float_set](#tshttpconfig_float_set)
@@ -203,7 +203,7 @@ The debug tag is **ts_lua** and we should write this in records.config:
     TS_LUA_REMAP_DID_REMAP_STOP (3)
     TS_LUA_REMAP_ERROR (-1)
 
-These constants are usually used as return value of do_remap function.
+These constants are usually used as return value of do_remap function. TODO.
 
 [TOP](#table-of-contents)
 
@@ -398,7 +398,7 @@ See also [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
 ## ts.client_request.get_url
 **syntax:** *ts.client_request.get_url()*
 
-**context:** do_remap
+**context:** do_remap or later
 
 **description:** This function can be used to retrieve the whole client request's url.
 
@@ -412,6 +412,55 @@ Here is an example:
 Then `GET /st?a=1&b=2 HTTP/1.1\r\nHost: a.tbcdn.cn\r\n...` will yield the output:
 
     http://a.tbcdn.cn/st?a=1&b=2
+
+[TOP](#table-of-contents)
+
+## ts.client_request.header.HEADER
+**syntax:** *ts.client_request.header.HEADER = VALUE*
+
+**syntax:** *ts.client_request.header[HEADER] = VALUE*
+
+**syntax:** *VALUE = ts.client_request.header.HEADER*
+
+**context:** do_remap or later
+
+**description:** Set, add to, clear or get the current request's HEADER.
+
+Here is an example:
+
+    function do_remap()
+        local ua = ts.client_request.header['User-Agent']
+        print(ua)
+        ts.client_request.header['Host'] = 'a.tbcdn.cn'
+    end
+
+Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Aget: Mozilla/5.0\r\n...` will yield the output:
+
+    Mozilla/5.0
+
+[TOP](#table-of-contents)
+
+## ts.client_request.client_addr.get_addr
+**syntax:** *ts.client_request.client_addr.get_addr()*
+
+**context:** do_remap or later
+
+**description**: This function can be used to get socket address of the client.
+
+The ts.client_request.client_addr.get_addr function returns three values, ip is a string, port and family is number.
+
+Here is an example:
+
+    function do_remap
+        ip, port, family = ts.client_request.client_addr.get_addr()
+        print(ip)
+        print(port)
+        print(family)
+        return 0
+    end
+
+The output:
+
 
 [TOP](#table-of-contents)
 
