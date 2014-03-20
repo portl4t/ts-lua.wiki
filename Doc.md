@@ -253,7 +253,9 @@ These constants are usually used in [ts.hook](#tshook) method call.
 [TOP](#table-of-contents)
 
 ## ts.ctx
-**syntax:** *ts.ctx[KEY]*
+**syntax:** *ts.ctx[KEY] = VALUE*
+
+**syntax:** *VALUE = ts.ctx[KEY]*
 
 **context:** do_remap or later
 
@@ -644,6 +646,48 @@ We will get the response like this:
     Content-Language: en
     Location: http://www.taobao.com/
     ...
+
+See also [ts.http.set_resp](#tshttpset_resp)
+
+[TOP](#table-of-contents)
+
+## ts.http.get_cache_lookup_status
+**syntax:** *ts.http.get_cache_lookup_status()*
+
+**context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point
+
+**description:** This function can be used to get cache lookup status.
+
+Here is an example:
+
+    function cache_lookup()
+        local cache_status = ts.http.get_cache_lookup_status()
+        if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+            print('hit')
+        else
+            print('not hit')
+        end
+
+    end
+
+    function do_remap()
+        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+        return 0
+    end
+
+See also [Http cache lookup status constants](#http-cache-lookup-status-constants)
+
+[TOP](#table-of-contents)
+
+## Http cache lookup status constants
+**context:** global
+
+    TS_LUA_CACHE_LOOKUP_MISS (0)
+    TS_LUA_CACHE_LOOKUP_HIT_STALE (1)
+    TS_LUA_CACHE_LOOKUP_HIT_FRESH (2)
+    TS_LUA_CACHE_LOOKUP_SKIPPED (3)
+
+See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
 
 [TOP](#table-of-contents)
 
