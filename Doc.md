@@ -97,8 +97,12 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
 ## Status
 This module is under active development and is production ready.
 
+[TOP](#table-of-contents)
+
 ## Version
 This document describes ts-lua [v0.1.0](https://github.com/portl4t/ts-lua/tags) released on 16 March 2014.
+
+[TOP](#table-of-contents)
 
 ## Synopsis
 **hdr.lua**
@@ -1818,6 +1822,7 @@ See also [ts.http.config_string_get](#tshttpconfig_string_get)
     TS_LUA_CONFIG_NET_SOCK_PACKET_MARK_OUT
     TS_LUA_CONFIG_NET_SOCK_PACKET_TOS_OUT
 
+[TOP](#table-of-contents)
 
 ## ts.http.cntl_get
 **syntax:** *val = ts.http.cntl_get(CNTL_TYPE)*
@@ -2053,5 +2058,4 @@ See also [ts.shared.DICT](#tsshareddict)
 * [ts-fetcher](https://github.com/portl4t/ts-fetcher) http fetcher for ats, implement as plugin with c
 
 [TOP](#table-of-contents)
-
 
