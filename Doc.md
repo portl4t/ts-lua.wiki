@@ -547,7 +547,7 @@ Here is an example:
 
     function do_remap()
         ts.client_request.set_url_host('192.168.231.130')
-        ts.client_request.set_url_port('80')
+        ts.client_request.set_url_port(80)
         ts.client_request.set_url_scheme('http')
         return TS_LUA_REMAP_DID_REMAP
     end
