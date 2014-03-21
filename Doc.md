@@ -61,18 +61,6 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_response.set_error_resp](#tsclient_responseset_error_resp)
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
-    * [ts.http.config_int_set](#tshttpconfig_int_set)
-    * [ts.http.config_int_get](#tshttpconfig_int_get)
-    * [ts.http.config_float_set](#tshttpconfig_float_set)
-    * [ts.http.config_float_set](#tshttpconfig_float_get)
-    * [ts.http.config_string_set](#tshttpconfig_string_set)
-    * [ts.http.config_string_set](#tshttpconfig_string_get)
-    * [ts.http.cntl_set](#tshttpcntl_set)
-    * [ts.http.cntl_get](#tshttpcntl_get)
-    * [ts.mgmt.get_int](#tsmgmtget_int)
-    * [ts.mgmt.get_counter](#tsmgmtget_counter)
-    * [ts.mgmt.get_float](#tsmgmtget_float)
-    * [ts.mgmt.get_string](#tsmgmtget_string)
     * [ts.re.match](#tsrematch)
     * [ts.md5](#tsmd5)
     * [ts.md5_bin](#tsmd5_bin)
@@ -83,6 +71,20 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.say](#tssay)
     * [ts.flush](#tsflush)
     * [ts.sleep](#tssleep)
+    * [ts.http.config_int_set](#tshttpconfig_int_set)
+    * [ts.http.config_int_get](#tshttpconfig_int_get)
+    * [ts.http.config_float_set](#tshttpconfig_float_set)
+    * [ts.http.config_float_set](#tshttpconfig_float_get)
+    * [ts.http.config_string_set](#tshttpconfig_string_set)
+    * [ts.http.config_string_set](#tshttpconfig_string_get)
+    * [Http config constants](#http-config-constants)
+    * [ts.http.cntl_set](#tshttpcntl_set)
+    * [ts.http.cntl_get](#tshttpcntl_get)
+    * [Http control channel constants](#http-control-channel-constants)
+    * [ts.mgmt.get_int](#tsmgmtget_int)
+    * [ts.mgmt.get_counter](#tsmgmtget_counter)
+    * [ts.mgmt.get_float](#tsmgmtget_float)
+    * [ts.mgmt.get_string](#tsmgmtget_string)
 * [Todo](#todo)
 * [See Also](#see-also)
 
@@ -1670,6 +1672,228 @@ See also [ts.intercept](#tsintercept)
 
 [TOP](#table-of-contents)
 
+## ts.http.config_int_get
+**syntax:** *val = ts.http.config_int_get(CONFIG)*
+
+**context:** do_remap or later.
+
+**description:** Configuration option which has a int value can be retrieved with this function.
+
+    val = ts.http.config_int_get(TS_LUA_CONFIG_HTTP_CACHE_HTTP)
+
+See also [ts.http.config_int_set](#tshttpconfig_int_set)
+
+[TOP](#table-of-contents)
+
+## ts.http.config_int_set
+**syntax:** *ts.http.config_int_set(CONFIG, NUMBER)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to overwrite the configuration options.
+
+Here is an example:
+
+    function do_remap()
+        ts.http.config_int_set(TS_LUA_CONFIG_HTTP_CACHE_HTTP, 0)    -- bypass the cache processor
+        return 0
+    end
+
+See also [ts.http.config_int_get](#tshttpconfig_int_get)
+
+[TOP](#table-of-contents)
+
+## ts.http.config_float_get
+**syntax:** *val = ts.http.config_float_get(CONFIG)*
+
+**context:** do_remap or later.
+
+**description:** Configuration option which has a float value can be retrieved with this function.
+
+See also [ts.http.config_float_set](#tshttpconfig_float_set)
+
+[TOP](#table-of-contents)
+
+## ts.http.config_float_set
+**syntax:** *ts.http.config_float_set(CONFIG, NUMBER)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to overwrite the configuration options.
+
+See also [ts.http.config_float_get](#tshttpconfig_float_get)
+
+[TOP](#table-of-contents)
+
+## ts.http.config_string_get
+**syntax:** *val = ts.http.config_string_get(CONFIG)*
+
+**context:** do_remap or later.
+
+**description:** Configuration option which has a string value can be retrieved with this function.
+
+See also [ts.http.config_string_set](#tshttpconfig_string_set)
+
+[TOP](#table-of-contents)
+
+## ts.http.config_string_set
+**syntax:** *ts.http.config_string_set(CONFIG, NUMBER)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to overwrite the configuration options.
+
+See also [ts.http.config_string_get](#tshttpconfig_string_get)
+
+[TOP](#table-of-contents)
+
+## Http config constants
+**context:** do_remap or later
+
+    TS_LUA_CONFIG_URL_REMAP_PRISTINE_HOST_HDR
+    TS_LUA_CONFIG_HTTP_CHUNKING_ENABLED
+    TS_LUA_CONFIG_HTTP_NEGATIVE_CACHING_ENABLED
+    TS_LUA_CONFIG_HTTP_NEGATIVE_CACHING_LIFETIME
+    TS_LUA_CONFIG_HTTP_CACHE_WHEN_TO_REVALIDATE
+    TS_LUA_CONFIG_HTTP_KEEP_ALIVE_ENABLED_IN
+    TS_LUA_CONFIG_HTTP_KEEP_ALIVE_ENABLED_OUT
+    TS_LUA_CONFIG_HTTP_KEEP_ALIVE_POST_OUT
+    TS_LUA_CONFIG_HTTP_SHARE_SERVER_SESSIONS
+    TS_LUA_CONFIG_NET_SOCK_RECV_BUFFER_SIZE_OUT
+    TS_LUA_CONFIG_NET_SOCK_SEND_BUFFER_SIZE_OUT
+    TS_LUA_CONFIG_NET_SOCK_OPTION_FLAG_OUT
+    TS_LUA_CONFIG_HTTP_FORWARD_PROXY_AUTH_TO_PARENT
+    TS_LUA_CONFIG_HTTP_ANONYMIZE_REMOVE_FROM
+    TS_LUA_CONFIG_HTTP_ANONYMIZE_REMOVE_REFERER
+    TS_LUA_CONFIG_HTTP_ANONYMIZE_REMOVE_USER_AGENT
+    TS_LUA_CONFIG_HTTP_ANONYMIZE_REMOVE_COOKIE
+    TS_LUA_CONFIG_HTTP_ANONYMIZE_REMOVE_CLIENT_IP
+    TS_LUA_CONFIG_HTTP_ANONYMIZE_INSERT_CLIENT_IP
+    TS_LUA_CONFIG_HTTP_RESPONSE_SERVER_ENABLED
+    TS_LUA_CONFIG_HTTP_INSERT_SQUID_X_FORWARDED_FOR
+    TS_LUA_CONFIG_HTTP_SERVER_TCP_INIT_CWND
+    TS_LUA_CONFIG_HTTP_SEND_HTTP11_REQUESTS
+    TS_LUA_CONFIG_HTTP_CACHE_HTTP
+    TS_LUA_CONFIG_HTTP_CACHE_CLUSTER_CACHE_LOCAL
+    TS_LUA_CONFIG_HTTP_CACHE_IGNORE_CLIENT_NO_CACHE
+    TS_LUA_CONFIG_HTTP_CACHE_IGNORE_CLIENT_CC_MAX_AGE
+    TS_LUA_CONFIG_HTTP_CACHE_IMS_ON_CLIENT_NO_CACHE
+    TS_LUA_CONFIG_HTTP_CACHE_IGNORE_SERVER_NO_CACHE
+    TS_LUA_CONFIG_HTTP_CACHE_CACHE_RESPONSES_TO_COOKIES
+    TS_LUA_CONFIG_HTTP_CACHE_IGNORE_AUTHENTICATION
+    TS_LUA_CONFIG_HTTP_CACHE_CACHE_URLS_THAT_LOOK_DYNAMIC
+    TS_LUA_CONFIG_HTTP_CACHE_REQUIRED_HEADERS
+    TS_LUA_CONFIG_HTTP_INSERT_REQUEST_VIA_STR
+    TS_LUA_CONFIG_HTTP_INSERT_RESPONSE_VIA_STR
+    TS_LUA_CONFIG_HTTP_CACHE_HEURISTIC_MIN_LIFETIME
+    TS_LUA_CONFIG_HTTP_CACHE_HEURISTIC_MAX_LIFETIME
+    TS_LUA_CONFIG_HTTP_CACHE_GUARANTEED_MIN_LIFETIME
+    TS_LUA_CONFIG_HTTP_CACHE_GUARANTEED_MAX_LIFETIME
+    TS_LUA_CONFIG_HTTP_CACHE_MAX_STALE_AGE
+    TS_LUA_CONFIG_HTTP_KEEP_ALIVE_NO_ACTIVITY_TIMEOUT_IN
+    TS_LUA_CONFIG_HTTP_KEEP_ALIVE_NO_ACTIVITY_TIMEOUT_OUT
+    TS_LUA_CONFIG_HTTP_TRANSACTION_NO_ACTIVITY_TIMEOUT_IN
+    TS_LUA_CONFIG_HTTP_TRANSACTION_NO_ACTIVITY_TIMEOUT_OUT
+    TS_LUA_CONFIG_HTTP_TRANSACTION_ACTIVE_TIMEOUT_OUT
+    TS_LUA_CONFIG_HTTP_ORIGIN_MAX_CONNECTIONS
+    TS_LUA_CONFIG_HTTP_CONNECT_ATTEMPTS_MAX_RETRIES
+    TS_LUA_CONFIG_HTTP_CONNECT_ATTEMPTS_MAX_RETRIES_DEAD_SERVER
+    TS_LUA_CONFIG_HTTP_CONNECT_ATTEMPTS_RR_RETRIES
+    TS_LUA_CONFIG_HTTP_CONNECT_ATTEMPTS_TIMEOUT
+    TS_LUA_CONFIG_HTTP_POST_CONNECT_ATTEMPTS_TIMEOUT
+    TS_LUA_CONFIG_HTTP_DOWN_SERVER_CACHE_TIME
+    TS_LUA_CONFIG_HTTP_DOWN_SERVER_ABORT_THRESHOLD
+    TS_LUA_CONFIG_HTTP_CACHE_FUZZ_TIME
+    TS_LUA_CONFIG_HTTP_CACHE_FUZZ_MIN_TIME
+    TS_LUA_CONFIG_HTTP_DOC_IN_CACHE_SKIP_DNS
+    TS_LUA_CONFIG_HTTP_RESPONSE_SERVER_STR
+    TS_LUA_CONFIG_HTTP_CACHE_HEURISTIC_LM_FACTOR
+    TS_LUA_CONFIG_HTTP_CACHE_FUZZ_PROBABILITY
+    TS_LUA_CONFIG_NET_SOCK_PACKET_MARK_OUT
+    TS_LUA_CONFIG_NET_SOCK_PACKET_TOS_OUT
+
+
+## ts.http.cntl_get
+**syntax:** *val = ts.http.cntl_get(CNTL_TYPE)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to retireve the value of control channel.
+
+    val = ts.http.cntl_get(TS_LUA_HTTP_CNTL_GET_LOGGING_MODE)
+
+See also [ts.http.cntl_set](#tshttpcntl_set)
+
+[TOP](#table-of-contents)
+
+## ts.http.cntl_set
+**syntax:** *ts.http.cntl_set(CNTL_TYPE, BOOL)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to set the value of control channel.
+
+Here is an example:
+
+    function do_remap()
+        ts.http.cntl_set(TS_LUA_HTTP_CNTL_SET_LOGGING_MODE, 0)      -- do not log the request
+        return 0
+    end
+
+See also [ts.http.cntl_get](#tshttpcntl_get)
+
+[TOP](#table-of-contents)
+
+## Http control channel constants
+**context:** do_remap or later
+
+    TS_LUA_HTTP_CNTL_GET_LOGGING_MODE
+    TS_LUA_HTTP_CNTL_SET_LOGGING_MODE
+    TS_LUA_HTTP_CNTL_GET_INTERCEPT_RETRY_MODE
+    TS_LUA_HTTP_CNTL_SET_INTERCEPT_RETRY_MODE
+
+[TOP](#table-of-contents)
+
+## ts.mgmt.get_counter
+**syntax:** *val = ts.mgmt.get_counter(RECORD_NAME)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to retrieve the record value which has a counter type.
+
+    n = ts.mgmt.get_counter('proxy.process.http.incoming_requests')
+
+[TOP](#table-of-contents)
+
+## ts.mgmt.get_int
+**syntax:** *val = ts.mgmt.get_int(RECORD_NAME)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to retrieve the record value which has a int type.
+
+[TOP](#table-of-contents)
+
+## ts.mgmt.get_float
+**syntax:** *val = ts.mgmt.get_float(RECORD_NAME)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to retrieve the record value which has a float type.
+
+[TOP](#table-of-contents)
+
+## ts.mgmt.get_string
+**syntax:** *val = ts.mgmt.get_string(RECORD_NAME)*
+
+**context:** do_remap or later.
+
+**description:** This function can be used to retrieve the record value which has a string type.
+
+    name = ts.mgmt.get_string('proxy.config.product_name')
+
+[TOP](#table-of-contents)
+
 
 ## Todo
 * ts.fetch
@@ -1681,4 +1905,5 @@ See also [ts.intercept](#tsintercept)
 * [ts-fetcher](https://github.com/portl4t/ts-fetcher) http fetcher for ats, implement as plugin with c
 
 [TOP](#table-of-contents)
+
 
