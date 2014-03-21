@@ -85,6 +85,12 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.mgmt.get_counter](#tsmgmtget_counter)
     * [ts.mgmt.get_float](#tsmgmtget_float)
     * [ts.mgmt.get_string](#tsmgmtget_string)
+    * [ts.shared.DICT](#tsshareddict)
+    * [ts.shared.DICT.init](#tsshareddictinit)
+    * [ts.shared.DICT.set](#tsshareddictset)
+    * [ts.shared.DICT.get](#tsshareddictget)
+    * [ts.shared.DICT.del](#tsshareddictdel)
+    * [ts.shared.DICT.get_keys](#tsshareddictget_keys)
 * [Todo](#todo)
 * [See Also](#see-also)
 
@@ -1894,6 +1900,148 @@ See also [ts.http.cntl_get](#tshttpcntl_get)
 
 [TOP](#table-of-contents)
 
+## ts.shared.DICT
+**syntax:** *dict = ts.shared.DICT(name, opt_table?)*
+
+**context:** init stage of the lua script
+
+**description:** Create a shared dictionary which can be accessed by all lua_States.
+
+Here is an example:
+
+    local ft = ts.shared.DICT('fruit',
+                                    {
+                                        ['quota'] = 1024 * 1024 * 90,
+                                        ['options'] = 's'
+                                    })
+
+    function do_remap()
+        ft:set('apple', 5)
+        ft:set('banana', 'hello')
+        print(ft:get('apple'))
+        return 0
+    end
+
+We will get the output:
+
+`5`
+
+Specify opt_table to control how the dictionary will be created. The following fields are supported:
+
+    quota         the max bytes can be used by dictionary (no quota means no limit)
+
+    options       ('i': all keys are number, 's': dictionary will not be updated after init.)
+
+The resulting object dict has the following methods:
+
+    * init(#tsshareddictinit)
+    * set(#tsshareddictset)
+    * get(#tsshareddictget)
+    * del(#tsshareddictdel)
+    * get_keys(#tsshareddictget_keys)
+
+[TOP](#table-of-contents)
+
+## ts.shared.DICT.init
+**syntax:** *ts.shared.DICT:init(FUNCTION)*
+
+**context:** init stage of the lua script
+
+**description:** Init the dict within FUNCTION.
+
+The dict will be passed to the FUNCTION as a parameter.
+
+Here is an example:
+
+    local ft = ts.shared.DICT('fruit')
+    ft:init(function(shdct)
+                shdct:set('oscar', 'new year')
+            end)
+
+    function do_remap()
+        print(ft:get('oscar'))
+        return 0
+    end
+
+Then we will get the output:
+
+`new year`
+
+[TOP](#table-of-contents)
+
+## ts.shared.DICT.set
+**syntax:** *success, errmsg = ts.shared.DICT:set(key, val)*
+
+**context:** global
+
+Sets a key-value pair into the dictionary. Returns two values:
+
+* `success`: boolean value to indicate whether the key-value pair is stored or not.
+* `errmsg`: textual error message, can be "no memory".
+
+The key and val argument inserted can be Lua booleans, numbers, strings.
+
+See also [ts.shared.DICT](#tsshareddict)
+
+[TOP](#table-of-contents)
+
+## ts.shared.DICT.get
+**syntax:** *val = ts.shared.DICT:get(key)*
+
+**context:** global
+
+Retrieving the value in the dictionary for the key `key`. If the key does not exist, then nil will be returned.
+
+See also [ts.shared.DICT](#tsshareddict)
+
+[TOP](#table-of-contents)
+
+## ts.shared.DICT.del
+**syntax:** *val = ts.shared.DICT:del(key)*
+
+**context:** global
+
+Removes the key-value pair from the dictionary.
+
+    ft:del('oscar')
+
+See also [ts.shared.DICT](#tsshareddict)
+
+[TOP](#table-of-contents)
+
+## ts.shared.DICT.get_keys](#tsshareddictget_keys)
+**syntax:** *vector = ts.shared.DICT:get_keys(max_count?)*
+
+**context:** global
+
+Fetch a list of the keys from the dictionary, up to max_count.
+
+Here is an example:
+
+    local ft = ts.shared.DICT('fruit')
+    function do_remap()
+        ft:set('apple', 5)
+        ft:set('banana', 9)
+        ft:set('cherry', 78)
+        kt = ft:get_keys()
+        for k, v in pairs(kt) do
+            print(k)
+            print(v)
+        end
+    end
+
+Then we will get the output:
+
+    banana
+    9
+    apple
+    5
+    cherry
+    78
+
+See also [ts.shared.DICT](#tsshareddict)
+
+[TOP](#table-of-contents)
 
 ## Todo
 * ts.fetch
