@@ -1626,7 +1626,7 @@ Here is an example:
 
 **description:** Intercepts the server request and acts as the origin server.
 
-We should construct the response for the server request, so the request will be processed within FUNCTION in case of miss for the cache.
+We should construct the response for the server request, so the request will be processed within FUNCTION in case of miss for the cache lookup.
 
 Here is an example:
 
