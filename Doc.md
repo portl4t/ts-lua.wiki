@@ -564,7 +564,7 @@ Then server request will connect to `192.168.231.130:80`
 
 **context:** do_remap or later
 
-**description:** Return the `port` field of the request url.
+**description:** Returns the `port` field of the request url as a Lua number.
 
 Here is an example:
 
@@ -582,11 +582,11 @@ See also [ts.client_request.set_url_port](#tsclient_requestset_url_port), [ts.cl
 [TOP](#table-of-contents)
 
 ## ts.client_request.set_url_port
-**syntax:** *ts.client_request.set_url_port(str)*
+**syntax:** *ts.client_request.set_url_port(NUMBER)*
 
 **context:** do_remap
 
-**description:** Set `port` field of the request url with `str`. This function is used to change the address of the origin server, and we should return TS_LUA_REMAP_DID_REMAP(_STOP) in do_remap.
+**description:** Set `port` field of the request url with `NUMBER`. This function is used to change the address of the origin server, and we should return TS_LUA_REMAP_DID_REMAP(_STOP) in do_remap.
 
 See also [ts.client_request.get_url_host](#tsclient_requestget_url_host), [ts.client_request.set_url_host](#tsclient_requestset_url_host)
 
