@@ -1934,11 +1934,11 @@ Specify opt_table to control how the dictionary will be created. The following f
 
 The resulting object dict has the following methods:
 
-    * init(#tsshareddictinit)
-    * set(#tsshareddictset)
-    * get(#tsshareddictget)
-    * del(#tsshareddictdel)
-    * get_keys(#tsshareddictget_keys)
+* [init](#tsshareddictinit)
+* [set](#tsshareddictset)
+* [get](#tsshareddictget)
+* [del](#tsshareddictdel)
+* [get_keys](#tsshareddictget_keys)
 
 [TOP](#table-of-contents)
 
@@ -2009,7 +2009,7 @@ See also [ts.shared.DICT](#tsshareddict)
 
 [TOP](#table-of-contents)
 
-## ts.shared.DICT.get_keys](#tsshareddictget_keys)
+## ts.shared.DICT.get_keys
 **syntax:** *vector = ts.shared.DICT:get_keys(max_count?)*
 
 **context:** global
