@@ -506,7 +506,7 @@ The ts.client_request.client_addr.get_addr function returns three values, ip is 
 
 Here is an example:
 
-    function do_remap
+    function do_remap()
         ip, port, family = ts.client_request.client_addr.get_addr()
         print(ip)               -- 192.168.231.17
         print(port)             -- 17786
