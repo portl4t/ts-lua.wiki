@@ -1997,7 +1997,7 @@ See also [ts.shared.DICT](#tsshareddict)
 [TOP](#table-of-contents)
 
 ## ts.shared.DICT.del
-**syntax:** *val = ts.shared.DICT:del(key)*
+**syntax:** *ts.shared.DICT:del(key)*
 
 **context:** global
 
