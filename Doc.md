@@ -380,7 +380,7 @@ Here is an example:
 
 Then `GET /st?a=1` will yield the output:
 
-    /st
+`/st`
 
 See also [ts.client_request.set_uri](#tsclient_requestset_uri)
 
@@ -415,7 +415,7 @@ Here is an example:
 
 Then `GET /st?a=1&b=2` will yield the output:
 
-    a=1&b=2
+`a=1&b=2`
 
 See also [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
 
@@ -450,7 +450,7 @@ Here is an example:
 
 Then `GET /st?a=1&b=2 HTTP/1.1\r\nHost: a.tbcdn.cn\r\n...` will yield the output:
 
-    http://a.tbcdn.cn/st?a=1&b=2
+`http://a.tbcdn.cn/st?a=1&b=2`
 
 [TOP](#table-of-contents)
 
