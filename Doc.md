@@ -758,7 +758,7 @@ See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
 
 **context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point or later
 
-***description:* This function can be used to retrieve the status code of the cached response. A Lua number will be returned.
+**description:** This function can be used to retrieve the status code of the cached response. A Lua number will be returned.
 
 Here is an example:
 
