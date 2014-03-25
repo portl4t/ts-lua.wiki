@@ -2037,12 +2037,12 @@ Here is an example:
 
 Then we will get the output:
 
-    banana
-    9
-    apple
-    5
+    1
     cherry
-    78
+    2
+    banana
+    3
+    apple
 
 See also [ts.shared.DICT](#tsshareddict)
 
@@ -2058,4 +2058,3 @@ See also [ts.shared.DICT](#tsshareddict)
 * [ts-fetcher](https://github.com/portl4t/ts-fetcher) http fetcher for ats, implement as plugin with c
 
 [TOP](#table-of-contents)
-
