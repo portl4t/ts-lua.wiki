@@ -1445,7 +1445,7 @@ The cpath string is in standard Lua cpath form.
 
 Here is an example:
 
-    ts.add_package_cpath('/home/quehan/programming/lua/module/?.so')
+    ts.add_package_cpath('/home/a/test/c/module/?.so')
     local ma = require("ma")
     function do_remap()
         print(ma.ft())
