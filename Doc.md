@@ -62,6 +62,8 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.re.match](#tsrematch)
+    * [ts.add_package_path](#tsadd_package_path)
+    * [ts.add_package_cpath](#tsadd_package_cpath)
     * [ts.md5](#tsmd5)
     * [ts.md5_bin](#tsmd5_bin)
     * [ts.sha1](#tssha1)
@@ -1407,6 +1409,57 @@ Specify "options" to control how the match operation will be performed. The foll
     d             $ not to match newline at end
 
 [TOP](#table-of-contents)
+
+
+## ts.add_package_path
+** syntax: ** *ts.add_package_path(lua-style-path-str)*
+
+**context:** init stage of the lua script
+
+**description:** Adds the Lua module search path used by scripts.
+
+The path string is in standard Lua path form.
+
+Here is an example:
+
+    ts.add_package_path('/home/a/test/lua/pac/?.lua')
+
+    local nt = require("nt")
+
+    function do_remap()
+        print(nt.t9(7979))
+        return 0
+    end
+
+This method was first introduced in the `v0.1.2` release.
+
+[TOP](#table-of-contents)
+
+
+## ts.add_package_cpath
+** syntax: ** *ts.add_package_cpath(lua-style-cpath-str)*
+
+**context:** init stage of the lua script
+
+**description:** Adds the Lua C-module search path used by scripts.
+
+The cpath string is in standard Lua cpath form.
+
+Here is an example:
+
+    ts.add_package_cpath('/home/quehan/programming/lua/module/?.so')
+
+    local ma = require("ma")
+
+    function do_remap()
+        print(ma.ft())
+        return 0
+    end
+
+This method was first introduced in the `v0.1.2` release.
+
+[TOP](#table-of-contents)
+
 
 ## ts.md5
 **syntax:** *digest = ts.md5(str)*
