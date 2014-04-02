@@ -1412,7 +1412,7 @@ Specify "options" to control how the match operation will be performed. The foll
 
 
 ## ts.add_package_path
-** syntax: ** *ts.add_package_path(lua-style-path-str)*
+**syntax:** *ts.add_package_path(lua-style-path-str)*
 
 **context:** init stage of the lua script
 
@@ -1423,9 +1423,7 @@ The path string is in standard Lua path form.
 Here is an example:
 
     ts.add_package_path('/home/a/test/lua/pac/?.lua')
-
     local nt = require("nt")
-
     function do_remap()
         print(nt.t9(7979))
         return 0
@@ -1437,7 +1435,7 @@ This method was first introduced in the `v0.1.2` release.
 
 
 ## ts.add_package_cpath
-** syntax: ** *ts.add_package_cpath(lua-style-cpath-str)*
+**syntax:** *ts.add_package_cpath(lua-style-cpath-str)*
 
 **context:** init stage of the lua script
 
@@ -1448,9 +1446,7 @@ The cpath string is in standard Lua cpath form.
 Here is an example:
 
     ts.add_package_cpath('/home/quehan/programming/lua/module/?.so')
-
     local ma = require("ma")
-
     function do_remap()
         print(ma.ft())
         return 0
