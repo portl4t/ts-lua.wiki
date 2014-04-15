@@ -2100,6 +2100,7 @@ See also [ts.shared.DICT](#tsshareddict)
 ## Todo
 * ts.fetch
 * ts.cache_xxx
+* support lua-5.2
 
 [TOP](#table-of-contents)
 
