@@ -1,0 +1,3 @@
+Lua-5.2和Lua-5.1一个很大的区别就是Lua-5.2中同一个Lua虚拟机中的所有lua thread不再能够拥有独自的global table环境, 这将导致ts-lua中所有对global table的操作都需要做调整才可以. 为了能够支持Lua-5.2,ts-lua后续会逐渐针对这个改动做一下调整.
+
+In Lua-5.2, all the lua threads which come from the same lua vm cann't have separated 'global table' environments. And we have to change all the operations with respect to the 'global table'. I will make some change with ts-lua to support Lua-5.2.
