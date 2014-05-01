@@ -68,6 +68,8 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.md5_bin](#tsmd5_bin)
     * [ts.sha1](#tssha1)
     * [ts.sha1_bin](#tssha1_bin)
+    * [ts.escape_uri](#tsescape_uri)
+    * [ts.unescape_uri](#tsunescape_uri)
     * [ts.intercept](#tsintercept)
     * [ts.server_intercept](#tsserver_intercept)
     * [ts.say](#tssay)
@@ -1531,6 +1533,42 @@ See also [ts.sha1](#tssha1)
 
 [TOP](#table-of-contents)
 
+## ts.escape_uri
+**syntax:** *newstr = ts.escape_uri(str)*
+
+**context:** global
+
+**description:** Escape `str` as a URI component.
+
+Here is an example:
+
+    function do_remap()
+        uri = 'https://github.com/portl4t/ts-lua'
+        escape = ts.escape_uri(uri)     -- https%3a%2f%2fgithub.com%2fportl4t%2fts-lua
+    end
+
+See also [ts.unescape_uri](#tsunescape_uri)
+
+[TOP](#table-of-contents)
+
+## ts.unescape_uri
+**syntax:** *newstr = ts.unescape_uri(str)*
+
+**context:** global
+
+**description:** Unescape `str` as an escaped URI component.
+
+Here is an example:
+
+    function do_remap()
+        str = 'https%3a%2f%2fgithub.com%2fportl4t%2fts-lua'
+        unescape = ts.unescape_uri(str)     -- https://github.com/portl4t/ts-lua
+    end
+
+See also [ts.escape_uri](#tsescape_uri)
+
+[TOP](#table-of-contents)
+
 ## ts.intercept
 **syntax:** *ts.intercept(FUNCTION)*
 
@@ -2108,3 +2146,4 @@ See also [ts.shared.DICT](#tsshareddict)
 * [ts-fetcher](https://github.com/portl4t/ts-fetcher) http fetcher for ats, implement as plugin with c
 
 [TOP](#table-of-contents)
+
