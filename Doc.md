@@ -1547,6 +1547,8 @@ Here is an example:
         escape = ts.escape_uri(uri)     -- https%3a%2f%2fgithub.com%2fportl4t%2fts-lua
     end
 
+This method was first introduced in the `v0.1.4` release.
+
 See also [ts.unescape_uri](#tsunescape_uri)
 
 [TOP](#table-of-contents)
@@ -1564,6 +1566,8 @@ Here is an example:
         str = 'https%3a%2f%2fgithub.com%2fportl4t%2fts-lua'
         unescape = ts.unescape_uri(str)     -- https://github.com/portl4t/ts-lua
     end
+
+This method was first introduced in the `v0.1.4` release.
 
 See also [ts.escape_uri](#tsescape_uri)
 
