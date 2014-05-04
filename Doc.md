@@ -688,7 +688,7 @@ See also [ts.http.redirect](#tshttpredirect)
 
 [TOP](#table-of-contents)
 
-## [ts.http.redirect](#tshttpredirect)
+## ts.http.redirect
 **syntax:** *ts.http.redirect(URL)*
 
 **context:** do_remap
