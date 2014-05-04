@@ -1011,7 +1011,7 @@ See also [ts.server_request.header.HEADER](#tsserver_requestheaderheader)
 
 **context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point or later
 
-***description:* This function can be used to retrieve the status code of the origin server's response. A Lua number will be returned.
+**description:** This function can be used to retrieve the status code of the origin server's response. A Lua number will be returned.
 
 Here is an example:
 
@@ -1034,7 +1034,7 @@ See also [ts.server_response.set_status](#tsserver_responseset_status)
 
 **context:** function @ TS_LUA_HOOK_READ_RESPONSE_HDR hook point
 
-***description:* This function can be used to set the status code of the origin server's response.
+**description:** This function can be used to set the status code of the origin server's response.
 
 Here is an example:
 
@@ -1147,7 +1147,7 @@ See also [ts.server_response.header.HEADER](#tsserver_responseheaderheader)
 
 **context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point
 
-***description:* This function can be used to retrieve the status code of the response to the client. A Lua number will be returned.
+**description:** This function can be used to retrieve the status code of the response to the client. A Lua number will be returned.
 
 Here is an example:
 
@@ -1170,7 +1170,7 @@ See also [ts.client_response.set_status](#tsclient_responseset_status)
 
 **context:** function @ TS_LUA_HOOK_SEND_RESPONSE_HDR hook point
 
-***description:* This function can be used to set the status code of the response to the client.
+**description:** This function can be used to set the status code of the response to the client.
 
 Here is an example:
 
