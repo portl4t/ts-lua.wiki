@@ -111,75 +111,83 @@ This document describes ts-lua [v0.1.0](https://github.com/portl4t/ts-lua/tags) 
 ## Synopsis
 **hdr.lua**
 
-    function send_response()
-        ts.client_response.header['Rhost'] = ts.ctx['rhost']
-        return 0
-    end
+```lua
+function send_response()
+    ts.client_response.header['Rhost'] = ts.ctx['rhost']
+    return 0
+end
 
-    function do_remap()
-        local req_host = ts.client_request.header.Host
-        ts.ctx['rhost'] = string.reverse(req_host)
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    local req_host = ts.client_request.header.Host
+    ts.ctx['rhost'] = string.reverse(req_host)
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 **test_ransform.lua**
 
-    function upper_transform(data, eos)
-        if eos == 1 then
-            return string.upper(data)..'S.H.E.\n', eos
-        else
-            return string.upper(data), eos
-        end
+```lua
+function upper_transform(data, eos)
+    if eos == 1 then
+        return string.upper(data)..'S.H.E.\n', eos
+    else
+        return string.upper(data), eos
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
-        ts.http.resp_cache_transformed(0)
-        ts.http.resp_cache_untransformed(1)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+    ts.http.resp_cache_transformed(0)
+    ts.http.resp_cache_untransformed(1)
+    return 0
+end
+```
 
 **test_cache_lookup.lua**
 
-    function send_response()
-        ts.client_response.header['CStatus'] = ts.ctx['cstatus']
-    end
+```lua
+function send_response()
+    ts.client_response.header['CStatus'] = ts.ctx['cstatus']
+end
 
-    function cache_lookup()
-        local cache_status = ts.http.get_cache_lookup_status()
-        ts.ctx['cstatus'] = cache_status
-    end
+function cache_lookup()
+    local cache_status = ts.http.get_cache_lookup_status()
+    ts.ctx['cstatus'] = cache_status
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    return 0
+end
+```
 
 **test_intercept.lua**
 
-    require 'os'
+```lua
+require 'os'
 
-    function send_data()
-        local nt = os.time()..' Zheng.\n'
-        local resp =  'HTTP/1.0 200 OK\r\n' ..
-                'Server: ATS/3.2.0\r\n' ..
-                'Content-Type: text/plain\r\n' ..
-                'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
-                'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
-                'Connection: keep-alive\r\n' ..
-                'Cache-Control: max-age=7200\r\n' ..
-                'Accept-Ranges: bytes\r\n\r\n' ..
-                nt
+function send_data()
+    local nt = os.time()..' Zheng.\n'
+    local resp =  'HTTP/1.0 200 OK\r\n' ..
+            'Server: ATS/3.2.0\r\n' ..
+            'Content-Type: text/plain\r\n' ..
+            'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
+            'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+            'Connection: keep-alive\r\n' ..
+            'Cache-Control: max-age=7200\r\n' ..
+            'Accept-Ranges: bytes\r\n\r\n' ..
+            nt
 
-        ts.say(resp)
-    end
+    ts.say(resp)
+end
 
-    function do_remap()
-        ts.http.intercept(send_data)
-        return 0
-    end
+function do_remap()
+    ts.http.intercept(send_data)
+    return 0
+end
+```
 
 [TOP](#table-of-contents)
 
