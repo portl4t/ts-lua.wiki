@@ -206,8 +206,10 @@ Sometimes we want to receive parameters and process them in the script, we shoul
 ### Introduction
 The API is exposed to Lua in the form of one standard packages `ts`. This package is in the default global scope and is always available within lua script. This package can be introduced into Lua like this:
 
-    ts.say('Hello World')
-    ts.sleep(10)
+```lua
+ts.say('Hello World')
+ts.sleep(10)
+```
 
 [TOP](#table-of-contents)
 
@@ -220,7 +222,9 @@ The API is exposed to Lua in the form of one standard packages `ts`. This packag
 
 Here is an example:
 
-    local nt = ts.now()  -- 1395221053
+```lua
+local nt = ts.now()  -- 1395221053
+```
 
 [TOP](#table-of-contents)
 
@@ -233,7 +237,9 @@ Here is an example:
 
 Here is an example:
 
-       ts.debug('I am in do_remap now.')
+```lua
+ts.debug('I am in do_remap now.')
+```
 
 The debug tag is **ts_lua** and we should write this in records.config:
 
@@ -244,11 +250,13 @@ The debug tag is **ts_lua** and we should write this in records.config:
 ## Remap status constants
 **context:** do_remap
 
-    TS_LUA_REMAP_NO_REMAP (0)
-    TS_LUA_REMAP_DID_REMAP (1)
-    TS_LUA_REMAP_NO_REMAP_STOP (2)
-    TS_LUA_REMAP_DID_REMAP_STOP (3)
-    TS_LUA_REMAP_ERROR (-1)
+```c
+TS_LUA_REMAP_NO_REMAP (0)
+TS_LUA_REMAP_DID_REMAP (1)
+TS_LUA_REMAP_NO_REMAP_STOP (2)
+TS_LUA_REMAP_DID_REMAP_STOP (3)
+TS_LUA_REMAP_ERROR (-1)
+```
 
 These constants are usually used as return value of do_remap function.
 
