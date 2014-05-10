@@ -273,13 +273,15 @@ See also [ts.client_request.set_url_host](#tsclient_requestset_url_host)
 
 Here is an example:
 
-    function send_response()
-        s.client_response.header['SHE'] = 'belief'
-    end
+```lua
+function send_response()
+    s.client_response.header['SHE'] = 'belief'
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+end
+```
 
 Then the client will get the response like this :
 
@@ -318,16 +320,18 @@ These constants are usually used in [ts.hook](#tshook) method call.
 
 Here is an example:
 
-    function send_response()
-        ts.client_response.header['F-Header'] = ts.ctx['hdr']
-        return 0
-    end
+```lua
+function send_response()
+    ts.client_response.header['F-Header'] = ts.ctx['hdr']
+    return 0
+end
 
-    function do_remap()
-        ts.ctx['hdr'] = 'foo'
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    ts.ctx['hdr'] = 'foo'
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 Then the client will get the response like this :
 
@@ -380,7 +384,9 @@ Current possible values are 1.0, 1.1, and 0.9.
 
 **description:** Set the http version of the client request with the VERSION_STR
 
-    ts.client_request.set_version('1.0')
+```lua
+ts.client_request.set_version('1.0')
+```
 
 [TOP](#table-of-contents)
 
@@ -393,10 +399,12 @@ Current possible values are 1.0, 1.1, and 0.9.
 
 Here is an example:
 
-    function do_remap()
-        local uri = ts.client_request.get_uri()
-        print(uri)
-    end
+```lua
+function do_remap()
+    local uri = ts.client_request.get_uri()
+    print(uri)
+end
+```
 
 Then `GET /st?a=1` will yield the output:
 
@@ -428,10 +436,12 @@ See also [ts.client_request.get_uri](#tsclient_requestget_uri)
 
 Here is an example:
 
-    function do_remap()
-        local query = ts.client_request.get_uri_args()
-        print(query)
-    end
+```lua
+function do_remap()
+    local query = ts.client_request.get_uri_args()
+    print(query)
+end
+```
 
 Then `GET /st?a=1&b=2` will yield the output:
 
@@ -448,7 +458,9 @@ See also [ts.client_request.set_uri_args](#tsclient_requestset_uri_args)
 
 **description:** This function can be used to override the client request's query string.
 
-    ts.client_request.set_uri_args('n=6&p=7')
+```lua
+ts.client_request.set_uri_args('n=6&p=7')
+```
 
 See also [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
 
@@ -463,10 +475,12 @@ See also [ts.client_request.get_uri_args](#tsclient_requestget_uri_args)
 
 Here is an example:
 
-    function do_remap()
-        local url = ts.client_request.get_url()
-        print(url)
-    end
+```lua
+function do_remap()
+    local url = ts.client_request.get_url()
+    print(url)
+end
+```
 
 Then `GET /st?a=1&b=2 HTTP/1.1\r\nHost: a.tbcdn.cn\r\n...` will yield the output:
 
@@ -487,11 +501,13 @@ Then `GET /st?a=1&b=2 HTTP/1.1\r\nHost: a.tbcdn.cn\r\n...` will yield the output
 
 Here is an example:
 
-    function do_remap()
-        local ua = ts.client_request.header['User-Agent']
-        print(ua)
-        ts.client_request.header['Host'] = 'a.tbcdn.cn'
-    end
+```lua
+function do_remap()
+    local ua = ts.client_request.header['User-Agent']
+    print(ua)
+    ts.client_request.header['Host'] = 'a.tbcdn.cn'
+end
+```
 
 Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Agent: Mozilla/5.0\r\n...` will yield the output:
 
@@ -510,12 +526,14 @@ See also [ts.client_request.get_headers](#tsclient_requestget_headers)
 
 Here is an example:
 
-    function do_remap()
-        hdrs = ts.client_request.get_headers()
-        for k, v in pairs(hdrs) do
-            print(k..': '..v)
-        end
+```lua
+function do_remap()
+    hdrs = ts.client_request.get_headers()
+    for k, v in pairs(hdrs) do
+        print(k..': '..v)
     end
+end
+```
 
 Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Aget: Mozilla/5.0\r\nAccept: */*` will yield the output:
 
@@ -538,13 +556,15 @@ The ts.client_request.client_addr.get_addr function returns three values, ip is 
 
 Here is an example:
 
-    function do_remap()
-        ip, port, family = ts.client_request.client_addr.get_addr()
-        print(ip)               -- 192.168.231.17
-        print(port)             -- 17786
-        print(family)           -- 2(AF_INET)
-        return 0
-    end
+```lua
+function do_remap()
+    ip, port, family = ts.client_request.client_addr.get_addr()
+    print(ip)               -- 192.168.231.17
+    print(port)             -- 17786
+    print(family)           -- 2(AF_INET)
+    return 0
+end
+```
 
 [TOP](#table-of-contents)
 
@@ -557,10 +577,12 @@ Here is an example:
 
 Here is an example:
 
-    function do_remap()
-        local url_host = ts.client_request.get_url_host()
-        print(url_host)
-    end
+```lua
+function do_remap()
+    local url_host = ts.client_request.get_url_host()
+    print(url_host)
+end
+```
 
 Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
 
@@ -577,12 +599,14 @@ Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yiel
 
 Here is an example:
 
-    function do_remap()
-        ts.client_request.set_url_host('192.168.231.130')
-        ts.client_request.set_url_port(80)
-        ts.client_request.set_url_scheme('http')
-        return TS_LUA_REMAP_DID_REMAP
-    end
+```lua
+function do_remap()
+    ts.client_request.set_url_host('192.168.231.130')
+    ts.client_request.set_url_port(80)
+    ts.client_request.set_url_scheme('http')
+    return TS_LUA_REMAP_DID_REMAP
+end
+```
 
 remap.config like this:
 > map http://192.168.231.129:8080/ http://192.168.231.129:9999/
@@ -600,10 +624,12 @@ Then server request will connect to `192.168.231.130:80`
 
 Here is an example:
 
-    function do_remap()
-        local url_port = ts.client_request.get_url_port()
-        print(url_port)
-    end
+```lua
+function do_remap()
+    local url_port = ts.client_request.get_url_port()
+    print(url_port)
+end
+```
 
 Then Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
 
@@ -633,10 +659,12 @@ See also [ts.client_request.get_url_host](#tsclient_requestget_url_host), [ts.cl
 
 Here is an example:
 
-    function do_remap()
-        local url_scheme = ts.client_request.get_url_scheme()
-        print(url_scheme)
-    end
+```lua
+function do_remap()
+    local url_scheme = ts.client_request.get_url_scheme()
+    print(url_scheme)
+end
+```
 
 Then `GET /liuyurou.txt HTTP/1.1\r\nHost: 192.168.231.129:8080\r\n...` will yield the output:
 
