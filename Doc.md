@@ -694,10 +694,12 @@ See also [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme), [t
 
 Here is an example:
 
-    function do_remap()
-        ts.http.set_cache_url('http://a.tbcdn.cn/foo')
-        return 0
-    end
+```lua
+function do_remap()
+    ts.http.set_cache_url('http://a.tbcdn.cn/foo')
+    return 0
+end
+```
 
 [TOP](#table-of-contents)
 
@@ -710,10 +712,12 @@ Here is an example:
 
 Here is an example:
 
-    function do_remap()
-        ts.http.set_resp(403, "Document access failed :)\n")
-        return 0
-    end
+```lua
+function do_remap()
+    ts.http.set_resp(403, "Document access failed :)\n")
+    return 0
+end
+```
 
 We will get the response like this:
 
@@ -741,10 +745,12 @@ See also [ts.http.redirect](#tshttpredirect)
 
 Here is an example:
 
-    function do_remap()
-        ts.http.redirect('http://www.taobao.com/')
-        return TS_LUA_REMAP_DID_REMAP_STOP
-    end
+```lua
+function do_remap()
+    ts.http.redirect('http://www.taobao.com/')
+    return TS_LUA_REMAP_DID_REMAP_STOP
+end
+```
 
 We will get the response like this:
 
@@ -771,19 +777,21 @@ See also [ts.http.set_resp](#tshttpset_resp)
 
 Here is an example:
 
-    function cache_lookup()
-        local cache_status = ts.http.get_cache_lookup_status()
-        if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
-            print('hit')
-        else
-            print('not hit')
-        end
+```lua
+function cache_lookup()
+    local cache_status = ts.http.get_cache_lookup_status()
+    if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+        print('hit')
+    else
+        print('not hit')
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    return 0
+end
+```
 
 See also [Http cache lookup status constants](#http-cache-lookup-status-constants)
 
@@ -1981,10 +1989,12 @@ See also [ts.http.cntl_set](#tshttpcntl_set)
 
 Here is an example:
 
-    function do_remap()
-        ts.http.cntl_set(TS_LUA_HTTP_CNTL_SET_LOGGING_MODE, 0)      -- do not log the request
-        return 0
-    end
+```lua
+function do_remap()
+    ts.http.cntl_set(TS_LUA_HTTP_CNTL_SET_LOGGING_MODE, 0)      -- do not log the request
+    return 0
+end
+```
 
 See also [ts.http.cntl_get](#tshttpcntl_get)
 
@@ -2007,7 +2017,9 @@ See also [ts.http.cntl_get](#tshttpcntl_get)
 
 **description:** This function can be used to retrieve the record value which has a counter type.
 
-    n = ts.mgmt.get_counter('proxy.process.http.incoming_requests')
+```lua
+n = ts.mgmt.get_counter('proxy.process.http.incoming_requests')
+```
 
 [TOP](#table-of-contents)
 
@@ -2036,7 +2048,9 @@ See also [ts.http.cntl_get](#tshttpcntl_get)
 
 **description:** This function can be used to retrieve the record value which has a string type.
 
-    name = ts.mgmt.get_string('proxy.config.product_name')
+```lua
+name = ts.mgmt.get_string('proxy.config.product_name')
+```
 
 [TOP](#table-of-contents)
 
@@ -2049,18 +2063,20 @@ See also [ts.http.cntl_get](#tshttpcntl_get)
 
 Here is an example:
 
-    local ft = ts.shared.DICT('fruit',
-                                    {
-                                        ['quota'] = 1024 * 1024 * 90,
-                                        ['options'] = 's'
-                                    })
+```lua
+local ft = ts.shared.DICT('fruit',
+                                {
+                                    ['quota'] = 1024 * 1024 * 90,
+                                    ['options'] = 's'
+                                })
 
-    function do_remap()
-        ft:set('apple', 5)
-        ft:set('banana', 'hello')
-        print(ft:get('apple'))
-        return 0
-    end
+function do_remap()
+    ft:set('apple', 5)
+    ft:set('banana', 'hello')
+    print(ft:get('apple'))
+    return 0
+end
+```
 
 We will get the output:
 
@@ -2093,15 +2109,17 @@ The dict will be passed to the FUNCTION as a parameter.
 
 Here is an example:
 
-    local ft = ts.shared.DICT('fruit')
-    ft:init(function(shdct)
-                shdct:set('oscar', 'new year')
-            end)
+```lua
+local ft = ts.shared.DICT('fruit')
+ft:init(function(shdct)
+            shdct:set('oscar', 'new year')
+        end)
 
-    function do_remap()
-        print(ft:get('oscar'))
-        return 0
-    end
+function do_remap()
+    print(ft:get('oscar'))
+    return 0
+end
+```
 
 Then we will get the output:
 
@@ -2143,7 +2161,9 @@ See also [ts.shared.DICT](#tsshareddict)
 
 Removes the key-value pair from the dictionary.
 
-    ft:del('oscar')
+```lua
+ft:del('oscar')
+```
 
 See also [ts.shared.DICT](#tsshareddict)
 
@@ -2158,17 +2178,19 @@ Fetch a list of the keys from the dictionary, up to max_count.
 
 Here is an example:
 
-    local ft = ts.shared.DICT('fruit')
-    function do_remap()
-        ft:set('apple', 5)
-        ft:set('banana', 9)
-        ft:set('cherry', 78)
-        kt = ft:get_keys()
-        for k, v in pairs(kt) do
-            print(k)
-            print(v)
-        end
+```lua
+local ft = ts.shared.DICT('fruit')
+function do_remap()
+    ft:set('apple', 5)
+    ft:set('banana', 9)
+    ft:set('cherry', 78)
+    kt = ft:get_keys()
+    for k, v in pairs(kt) do
+        print(k)
+        print(v)
     end
+end
+```
 
 Then we will get the output:
 
