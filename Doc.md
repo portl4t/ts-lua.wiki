@@ -31,6 +31,7 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_request.set_url_port](#tsclient_requestset_url_port)
     * [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme)
     * [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
+    * [ts.client_request.get_pristine_url](#tsclient_requestget_pristine_url)
     * [ts.http.set_cache_url](#tshttpset_cache_url)
     * [ts.http.set_resp](#tshttpset_resp)
     * [ts.http.redirect](#tshttpredirect)
@@ -684,6 +685,16 @@ See also [ts.client_request.set_url_scheme](#tsclient_requestset_url_scheme)
 See also [ts.client_request.get_url_scheme](#tsclient_requestget_url_scheme), [ts.client_request.set_url_host](#tsclient_requestset_url_host)
 
 [TOP](#table-of-contents)
+
+## ts.client_request.get_pristine_url
+**syntax:** *ts.client_request.get_pristine_url()*
+
+**context:** do_remap or later
+
+**description:** Get the pristine url of the client request.
+
+[TOP](#table-of-contents)
+
 
 ## ts.http.set_cache_url
 **syntax:** *ts.http.set_cache_url(KEY_URL)*
