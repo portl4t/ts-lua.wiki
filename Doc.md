@@ -805,7 +805,7 @@ function do_remap()
 end
 ```
 
-See also [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status) [Http cache lookup status constants](#http-cache-lookup-status-constants)
+See also [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status) and [Http cache lookup status constants](#http-cache-lookup-status-constants)
 
 [TOP](#table-of-contents)
 
@@ -834,7 +834,7 @@ function do_remap()
 end
 ```
 
-See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) [Http cache lookup status constants](#http-cache-lookup-status-constants)
+See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) and [Http cache lookup status constants](#http-cache-lookup-status-constants)
 
 [TOP](#table-of-contents)
 
@@ -847,7 +847,7 @@ See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) [Http
     TS_LUA_CACHE_LOOKUP_HIT_FRESH (2)
     TS_LUA_CACHE_LOOKUP_SKIPPED (3)
 
-See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status)
+See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) and [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status)
 
 [TOP](#table-of-contents)
 
