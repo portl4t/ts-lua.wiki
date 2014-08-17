@@ -36,6 +36,7 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.http.set_resp](#tshttpset_resp)
     * [ts.http.redirect](#tshttpredirect)
     * [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
+    * [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status)
     * [Http cache lookup status constants](#http-cache-lookup-status-constants)
     * [ts.cached_response.get_status](#tscached_responseget_status)
     * [ts.cached_response.get_version](#tscached_responseget_version)
@@ -804,9 +805,37 @@ function do_remap()
 end
 ```
 
-See also [Http cache lookup status constants](#http-cache-lookup-status-constants)
+See also [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status) [Http cache lookup status constants](#http-cache-lookup-status-constants)
 
 [TOP](#table-of-contents)
+
+
+## ts.http.set_cache_lookup_status
+**syntax:** *ts.http.set_cache_lookup_status(status)*
+
+**context:** function @ TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE hook point
+
+**description:** This function can be used to set cache lookup status.
+
+Here is an example:
+
+```lua
+function cache_lookup()
+    local cache_status = ts.http.get_cache_lookup_status()
+    if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+        print('hit')
+        ts.http.set_cache_lookup_status(TS_LUA_CACHE_LOOKUP_MISS)
+    end
+end
+
+function do_remap()
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    return 0
+end
+```
+
+See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) [Http cache lookup status constants](#http-cache-lookup-status-constants)
+
 
 ## Http cache lookup status constants
 **context:** global
