@@ -1482,19 +1482,21 @@ See also [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
 
 Here is an example:
 
-    function upper_transform(data, eos)
-        if eos == 1 then
-            return string.upper(data)..'S.H.E.\n', eos
-        else
-            return string.upper(data), eos
-        end
+```lua
+function upper_transform(data, eos)
+    if eos == 1 then
+        return string.upper(data)..'S.H.E.\n', eos
+    else
+        return string.upper(data), eos
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
-        ts.http.resp_cache_untransformed(1)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+    ts.http.resp_cache_untransformed(1)
+    return 0
+end
+```
 
 This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
 
@@ -1512,14 +1514,16 @@ When a match is found, a Lua table `captures` is returned. If no match is found,
 
 Here is an example:
 
-    function do_remap()
-        local captures = ts.re.match('<name>ZhanNaiZhen</name>', '<(.*)>(.*)<(.*)>')
-        if captures then
-            -- captures[0] == "name"
-            -- captures[1] == "ZhanNaiZhen"
-            -- captures[2] == "/name"
-        end
+```lua
+function do_remap()
+    local captures = ts.re.match('<name>ZhanNaiZhen</name>', '<(.*)>(.*)<(.*)>')
+    if captures then
+        -- captures[0] == "name"
+        -- captures[1] == "ZhanNaiZhen"
+        -- captures[2] == "/name"
     end
+end
+```
 
 Specify "options" to control how the match operation will be performed. The following option characters are supported:
 
@@ -1551,12 +1555,14 @@ The path string is in standard Lua path form.
 
 Here is an example:
 
-    ts.add_package_path('/home/a/test/lua/pac/?.lua')
-    local nt = require("nt")
-    function do_remap()
-        print(nt.t9(7979))
-        return 0
-    end
+```lua
+ts.add_package_path('/home/a/test/lua/pac/?.lua')
+local nt = require("nt")
+function do_remap()
+    print(nt.t9(7979))
+    return 0
+end
+```
 
 This method was first introduced in the `v0.1.2` release.
 
@@ -1574,12 +1580,14 @@ The cpath string is in standard Lua cpath form.
 
 Here is an example:
 
-    ts.add_package_cpath('/home/a/test/c/module/?.so')
-    local ma = require("ma")
-    function do_remap()
-        print(ma.ft())
-        return 0
-    end
+```lua
+ts.add_package_cpath('/home/a/test/c/module/?.so')
+local ma = require("ma")
+function do_remap()
+    print(ma.ft())
+    return 0
+end
+```
 
 This method was first introduced in the `v0.1.2` release.
 
@@ -1595,11 +1603,13 @@ This method was first introduced in the `v0.1.2` release.
 
 Here is an example:
 
-    function do_remap()
-        uri = ts.client_request.get_uri()
-        print(uri)              -- /foo
-        print(ts.md5(uri))      -- 1effb2475fcfba4f9e8b8a1dbc8f3caf
-    end
+```lua
+function do_remap()
+    uri = ts.client_request.get_uri()
+    print(uri)              -- /foo
+    print(ts.md5(uri))      -- 1effb2475fcfba4f9e8b8a1dbc8f3caf
+end
+```
 
 See also [ts.md5_bin](#tsmd5_bin)
 
@@ -1614,10 +1624,12 @@ See also [ts.md5_bin](#tsmd5_bin)
 
 Here is an example:
 
-    function do_remap()
-        uri = ts.client_request.get_uri()
-        bin = ts.md5_bin(uri)
-    end
+```lua
+function do_remap()
+    uri = ts.client_request.get_uri()
+    bin = ts.md5_bin(uri)
+end
+```
 
 See also [ts.md5](#tsmd5)
 
@@ -1632,11 +1644,13 @@ See also [ts.md5](#tsmd5)
 
 Here is an example:
 
-    function do_remap()
-        uri = ts.client_request.get_uri()
-        print(uri)              -- /foo
-        print(ts.sha1(uri))     -- 6dbd548cc03e44b8b44b6e68e56255ce4273ae49
-    end
+```lua
+function do_remap()
+    uri = ts.client_request.get_uri()
+    print(uri)              -- /foo
+    print(ts.sha1(uri))     -- 6dbd548cc03e44b8b44b6e68e56255ce4273ae49
+end
+```
 
 See also [ts.sha1_bin](#tssha1_bin)
 
@@ -1651,10 +1665,12 @@ See also [ts.sha1_bin](#tssha1_bin)
 
 Here is an example:
 
-    function do_remap()
-        uri = ts.client_request.get_uri()
-        bin = ts.sha1_bin(uri)
-    end
+```lua
+function do_remap()
+    uri = ts.client_request.get_uri()
+    bin = ts.sha1_bin(uri)
+end
+```
 
 See also [ts.sha1](#tssha1)
 
@@ -1669,10 +1685,12 @@ See also [ts.sha1](#tssha1)
 
 Here is an example:
 
-    function do_remap()
-        uri = 'https://github.com/portl4t/ts-lua'
-        escape = ts.escape_uri(uri)     -- https%3a%2f%2fgithub.com%2fportl4t%2fts-lua
-    end
+```lua
+function do_remap()
+    uri = 'https://github.com/portl4t/ts-lua'
+    escape = ts.escape_uri(uri)     -- https%3a%2f%2fgithub.com%2fportl4t%2fts-lua
+end
+```
 
 This method was first introduced in the `v0.1.4` release.
 
@@ -1689,10 +1707,12 @@ See also [ts.unescape_uri](#tsunescape_uri)
 
 Here is an example:
 
-    function do_remap()
-        str = 'https%3a%2f%2fgithub.com%2fportl4t%2fts-lua'
-        unescape = ts.unescape_uri(str)     -- https://github.com/portl4t/ts-lua
-    end
+```lua
+function do_remap()
+    str = 'https%3a%2f%2fgithub.com%2fportl4t%2fts-lua'
+    unescape = ts.unescape_uri(str)     -- https://github.com/portl4t/ts-lua
+end
+```
 
 This method was first introduced in the `v0.1.4` release.
 
@@ -1711,26 +1731,28 @@ We should construct the response for the client request, and the request will no
 
 Here is an example:
 
-    require 'os'
+```lua
+require 'os'
 
-    function send_data()
-        local nt = os.time()..' Zheng.\n'
-        local resp =  'HTTP/1.0 200 OK\r\n' ..
-                      'Server: ATS/3.2.0\r\n' ..
-                      'Content-Type: text/plain\r\n' ..
-                      'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
-                      'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
-                      'Connection: keep-alive\r\n' ..
-                      'Cache-Control: max-age=7200\r\n' ..
-                      'Accept-Ranges: bytes\r\n\r\n' ..
-                      nt
-        ts.say(resp)
-    end
+function send_data()
+    local nt = os.time()..' Zheng.\n'
+    local resp =  'HTTP/1.0 200 OK\r\n' ..
+                  'Server: ATS/3.2.0\r\n' ..
+                  'Content-Type: text/plain\r\n' ..
+                  'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
+                  'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+                  'Connection: keep-alive\r\n' ..
+                  'Cache-Control: max-age=7200\r\n' ..
+                  'Accept-Ranges: bytes\r\n\r\n' ..
+                  nt
+    ts.say(resp)
+end
 
-    function do_remap()
-        ts.http.intercept(send_data)
-        return 0
-    end
+function do_remap()
+    ts.http.intercept(send_data)
+    return 0
+end
+```
 
 Then we will get the response like this:
 
@@ -1773,29 +1795,31 @@ In synchronous mode, the function will not return until all output data has been
 
 Here is an example:
 
-    require 'os'
+```lua
+require 'os'
 
-    function send_data()
-        ss = 'wo ai yu ye hua\n'
-        local resp =  'HTTP/1.0 200 OK\r\n' ..
-                      'Server: ATS/3.2.0\r\n' ..
-                      'Content-Type: text/plain\r\n' ..
-                      'Content-Length: ' .. string.format('%d', 5*string.len(ss)) .. '\r\n' ..
-                      'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
-                      'Connection: keep-alive\r\n' ..
-                      'Cache-Control: max-age=7200\r\n' ..
-                      'Accept-Ranges: bytes\r\n\r\n'
-        ts.say(resp)
-        for i=1, 5 do
-            ts.say(ss)
-            ts.flush()
-        end
+function send_data()
+    ss = 'wo ai yu ye hua\n'
+    local resp =  'HTTP/1.0 200 OK\r\n' ..
+                  'Server: ATS/3.2.0\r\n' ..
+                  'Content-Type: text/plain\r\n' ..
+                  'Content-Length: ' .. string.format('%d', 5*string.len(ss)) .. '\r\n' ..
+                  'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+                  'Connection: keep-alive\r\n' ..
+                  'Cache-Control: max-age=7200\r\n' ..
+                  'Accept-Ranges: bytes\r\n\r\n'
+    ts.say(resp)
+    for i=1, 5 do
+        ts.say(ss)
+        ts.flush()
     end
+end
 
-    function do_remap()
-        ts.http.intercept(send_data)
-        return 0
-    end
+function do_remap()
+    ts.http.intercept(send_data)
+    return 0
+end
+```
 
 We will get the response like this:
 
@@ -1829,23 +1853,25 @@ Behind the scene, this method makes use of the ATS event model.
 
 Here is an example:
 
-    require 'os'
+```lua
+require 'os'
 
-    function send_data()
-        local nt = os.time()..' Zheng.\n'
-        local resp =  'HTTP/1.0 200 OK\r\n' ..
-                      'Server: ATS/3.2.0\r\n' ..
-                      'Content-Type: text/plain\r\n' ..
-                      'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n\r\n' ..
-                      nt
-        ts.sleep(3)
-        ts.say(resp)
-    end
+function send_data()
+    local nt = os.time()..' Zheng.\n'
+    local resp =  'HTTP/1.0 200 OK\r\n' ..
+                  'Server: ATS/3.2.0\r\n' ..
+                  'Content-Type: text/plain\r\n' ..
+                  'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n\r\n' ..
+                  nt
+    ts.sleep(3)
+    ts.say(resp)
+end
 
-    function do_remap()
-        ts.http.intercept(send_data)
-        return 0
-    end
+function do_remap()
+    ts.http.intercept(send_data)
+    return 0
+end
+```
 
 [TOP](#table-of-contents)
 
@@ -1860,26 +1886,28 @@ We should construct the response for the server request, so the request will be 
 
 Here is an example:
 
-    require 'os'
+```lua
+require 'os'
 
-    function send_data()
-        local nt = os.time()..' Zheng.\n'
-        local resp =  'HTTP/1.0 200 OK\r\n' ..
-                      'Server: ATS/3.2.0\r\n' ..
-                      'Content-Type: text/plain\r\n' ..
-                      'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
-                      'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
-                      'Connection: keep-alive\r\n' ..
-                      'Cache-Control: max-age=7200\r\n' ..
-                      'Accept-Ranges: bytes\r\n\r\n' ..
-                      nt
-        ts.say(resp)
-    end
+function send_data()
+    local nt = os.time()..' Zheng.\n'
+    local resp =  'HTTP/1.0 200 OK\r\n' ..
+                  'Server: ATS/3.2.0\r\n' ..
+                  'Content-Type: text/plain\r\n' ..
+                  'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
+                  'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
+                  'Connection: keep-alive\r\n' ..
+                  'Cache-Control: max-age=7200\r\n' ..
+                  'Accept-Ranges: bytes\r\n\r\n' ..
+                  nt
+    ts.say(resp)
+end
 
-    function do_remap()
-        ts.http.server_intercept(send_data)
-        return 0
-    end
+function do_remap()
+    ts.http.server_intercept(send_data)
+    return 0
+end
+```
 
 Then we will get the response like this:
 
@@ -1922,10 +1950,12 @@ See also [ts.http.config_int_set](#tshttpconfig_int_set)
 
 Here is an example:
 
-    function do_remap()
-        ts.http.config_int_set(TS_LUA_CONFIG_HTTP_CACHE_HTTP, 0)    -- bypass the cache processor
-        return 0
-    end
+```lua
+function do_remap()
+    ts.http.config_int_set(TS_LUA_CONFIG_HTTP_CACHE_HTTP, 0)    -- bypass the cache processor
+    return 0
+end
+```
 
 See also [ts.http.config_int_get](#tshttpconfig_int_get)
 
