@@ -860,18 +860,20 @@ See also [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status) and [
 
 Here is an example:
 
-    function cache_lookup()
-        local cache_status = ts.http.get_cache_lookup_status()
-        if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
-            code = ts.cached_response.get_status()
-            print(code)         -- 200
-        end
+```lua
+function cache_lookup()
+    local cache_status = ts.http.get_cache_lookup_status()
+    if cache_status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+        code = ts.cached_response.get_status()
+        print(code)         -- 200
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    return 0
+end
+```
 
 [TOP](#table-of-contents)
 
@@ -898,19 +900,20 @@ See also [ts.client_request.get_version](#tsclient_requestget_version)
 **description:** get the current cached response's HEADER.
 
 Here is an example:
-
-    function cache_lookup()
-        local status = ts.http.get_cache_lookup_status()
-        if status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
-            local ct = ts.cached_response.header['Content-Type']
-            print(ct)         -- text/plain
-        end
+```lua
+function cache_lookup()
+    local status = ts.http.get_cache_lookup_status()
+    if status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+        local ct = ts.cached_response.header['Content-Type']
+        print(ct)         -- text/plain
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    return 0
+end
+```
 
 See also [ts.cached_response.get_headers](#tscached_responseget_headers)
 
@@ -925,20 +928,22 @@ See also [ts.cached_response.get_headers](#tscached_responseget_headers)
 
 Here is an example:
 
-    function cache_lookup()
-        local status = ts.http.get_cache_lookup_status()
-        if status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
-            hdrs = ts.cached_response.get_headers()
-            for k, v in pairs(hdrs) do
-                print(k..': '..v)
-            end
+```lua
+function cache_lookup()
+    local status = ts.http.get_cache_lookup_status()
+    if status == TS_LUA_CACHE_LOOKUP_HIT_FRESH then
+        hdrs = ts.cached_response.get_headers()
+        for k, v in pairs(hdrs) do
+            print(k..': '..v)
         end
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    return 0
+end
+```
 
 We will get the output:
 
@@ -966,15 +971,17 @@ See also [ts.cached_response.header.HEADER](#tscached_responseheaderheader)
 
 Here is an example:
 
-    function send_request()
-        local uri = ts.server_request.get_uri()
-        print(uri)
-    end
+```lua
+function send_request()
+    local uri = ts.server_request.get_uri()
+    print(uri)
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+    return 0
+end
+```
 
 Then `GET /am.txt?a=1` will yield the output:
 
@@ -1006,15 +1013,17 @@ See also [ts.server_request.get_uri](#tsserver_requestget_uri)
 
 Here is an example:
 
-    function send_request()
-        local query = ts.server_request.get_uri_args()
-        print(query)
-    end
+```lua
+function send_request()
+    local query = ts.server_request.get_uri_args()
+    print(query)
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+    return 0
+end
+```
 
 Then `GET /st?a=1&b=2` will yield the output:
 
@@ -1050,16 +1059,18 @@ See also [ts.server_request.get_uri_args](#tsserver_requestget_uri_args)
 
 Here is an example:
 
-    function send_request()
-        local ua = ts.server_request.header['User-Agent']
-        print(ua)
-        ts.server_request.header['Accept-Encoding'] = 'gzip'
-    end
+```lua
+function send_request()
+    local ua = ts.server_request.header['User-Agent']
+    print(ua)
+    ts.server_request.header['Accept-Encoding'] = 'gzip'
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+    return 0
+end
+```
 
 Then `GET /st HTTP/1.1\r\nHost: b.tb.cn\r\nUser-Agent: Mozilla/5.0\r\n...` will yield the output:
 
@@ -1078,17 +1089,19 @@ See also [ts.server_request.get_headers](#tsserver_requestget_headers)
 
 Here is an example:
 
-    function send_request()
-        hdrs = ts.cached_response.get_headers()
-        for k, v in pairs(hdrs) do
-            print(k..': '..v)
-        end
+```lua
+function send_request()
+    hdrs = ts.cached_response.get_headers()
+    for k, v in pairs(hdrs) do
+        print(k..': '..v)
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_REQUEST_HDR, send_request)
+    return 0
+end
+```
 
 We will get the output:
 
@@ -1109,15 +1122,17 @@ See also [ts.server_request.header.HEADER](#tsserver_requestheaderheader)
 
 Here is an example:
 
-    function read_response()
-        local code = ts.server_response.get_status()
-        print(code)         -- 200
-    end
+```lua
+function read_response()
+    local code = ts.server_response.get_status()
+    print(code)         -- 200
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+    return 0
+end
+```
 
 See also [ts.server_response.set_status](#tsserver_responseset_status)
 
@@ -1132,14 +1147,16 @@ See also [ts.server_response.set_status](#tsserver_responseset_status)
 
 Here is an example:
 
-    function read_response()
-        ts.server_response.set_status(404)
-    end
+```lua
+function read_response()
+    ts.server_response.set_status(404)
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+    return 0
+end
+```
 
 See also [ts.server_response.get_status](#tsserver_responseget_status)
 
@@ -1180,16 +1197,18 @@ Current possible values are 1.0, 1.1, and 0.9.
 
 Here is an example:
 
-    function read_response()
-        local ct = ts.server_response.header['Content-Type']
-        print(ct)
-        ts.server_response.header['Cache-Control'] = 'max-age=14400'
-    end
+```lua
+function read_response()
+    local ct = ts.server_response.header['Content-Type']
+    print(ct)
+    ts.server_response.header['Cache-Control'] = 'max-age=14400'
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+    return 0
+end
+```
 
 We will get the output:
 
@@ -1208,17 +1227,19 @@ See also [ts.server_response.get_headers](#tsserver_responseget_headers)
 
 Here is an example:
 
-    function read_response()
-        hdrs = ts.server_response.get_headers()
-        for k, v in pairs(hdrs) do
-            print(k..': '..v)
-        end
+```lua
+function read_response()
+    hdrs = ts.server_response.get_headers()
+    for k, v in pairs(hdrs) do
+        print(k..': '..v)
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+    return 0
+end
+```
 
 We will get the output:
 
@@ -1245,15 +1266,17 @@ See also [ts.server_response.header.HEADER](#tsserver_responseheaderheader)
 
 Here is an example:
 
-    function send_response()
-        local code = ts.client_response.get_status()
-        print(code)         -- 200
-    end
+```lua
+function send_response()
+    local code = ts.client_response.get_status()
+    print(code)         -- 200
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 See also [ts.client_response.set_status](#tsclient_responseset_status)
 
@@ -1268,14 +1291,16 @@ See also [ts.client_response.set_status](#tsclient_responseset_status)
 
 Here is an example:
 
-    function send_response()
-        ts.client_response.set_status(404)
-    end
+```lua
+function send_response()
+    ts.client_response.set_status(404)
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 See also [ts.client_response.get_status](#tsclient_responseget_status)
 
@@ -1316,16 +1341,18 @@ Current possible values are 1.0, 1.1, and 0.9.
 
 Here is an example:
 
-    function send_response()
-        local ct = ts.client_response.header['Content-Type']
-        print(ct)
-        ts.client_response.header['Cache-Control'] = 'max-age=3600'
-    end
+```lua
+function send_response()
+    local ct = ts.client_response.header['Content-Type']
+    print(ct)
+    ts.client_response.header['Cache-Control'] = 'max-age=3600'
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 We will get the output:
 
@@ -1344,17 +1371,19 @@ See also [ts.client_response.get_headers](#tsclient_responseget_headers)
 
 Here is an example:
 
-    function send_response()
-        hdrs = ts.client_response.get_headers()
-        for k, v in pairs(hdrs) do
-            print(k..': '..v)
-        end
+```lua
+function send_response()
+    hdrs = ts.client_response.get_headers()
+    for k, v in pairs(hdrs) do
+        print(k..': '..v)
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 We will get the output:
 
@@ -1383,19 +1412,21 @@ With this function we can jump to send error response to the client if exception
 
 Here is an example:
 
-    function send_response()
-        ts.client_response.set_error_resp(404, 'bad luck :(\n')
-    end
+```lua
+function send_response()
+    ts.client_response.set_error_resp(404, 'bad luck :(\n')
+end
 
-    function cache_lookup()
-        return -1
-    end
+function cache_lookup()
+    return -1
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
-        ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_HOOK_CACHE_LOOKUP_COMPLETE, cache_lookup)
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
+    return 0
+end
+```
 
 We will get the response like this:
 
@@ -1420,19 +1451,21 @@ See also [ts.http.set_resp](#tshttpset_resp)
 
 Here is an example:
 
-    function upper_transform(data, eos)
-        if eos == 1 then
-            return string.upper(data)..'S.H.E.\n', eos
-        else
-            return string.upper(data), eos
-        end
+```lua
+function upper_transform(data, eos)
+    if eos == 1 then
+        return string.upper(data)..'S.H.E.\n', eos
+    else
+        return string.upper(data), eos
     end
+end
 
-    function do_remap()
-        ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
-        ts.http.resp_cache_transformed(0)
-        return 0
-    end
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+    ts.http.resp_cache_transformed(0)
+    return 0
+end
+```
 
 This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
 
