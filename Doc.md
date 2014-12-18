@@ -1530,7 +1530,7 @@ See also [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
 
 **context:** transform handler
 
-**description:** This function can be used to retrive the total bytes to be received from the upstream.
+**description:** This function can be used to retrive the total bytes to be received from the upstream. If the response body was chunked, `TS_LUA_INT64_MAX` will be returned.
 
 Here is an example:
 
