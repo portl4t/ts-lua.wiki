@@ -47,12 +47,9 @@ Function `ts.http.resp_transform.get_upstream_bytes` will return `TS_LUA_INT64_M
 
 ```lua
 function append_transform(data, eos)
-
     ts.ctx['reserved'] = ts.ctx['reserved'] .. data
-
     if eos == 1 then
         return ts.ctx['reserved'] ..'abcdefg', eos
-
     else
         return nil, eos
     end
@@ -68,4 +65,22 @@ end
 ```
 
 As we can see, we will not return data from the transform handler unless there are no more input data from upstream, this will guarantee `Content-Length` will be set correctly.
+
+
+* 3. We want to replace the response body with `abcdefg`
+
+```lua
+function rep_transform(data, eos)
+    return 'abcdefg', 1
+end
+
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, rep_transform)
+    ts.http.resp_cache_transformed(0)
+    ts.http.resp_cache_untransformed(1)
+    return 0
+end
+```
+
+The transform handler will be called only once here and `Content-Length` will be set correctly.
 
