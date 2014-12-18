@@ -4,5 +4,5 @@ Welcome to the ts-lua wiki!
 
 ###[ChangeLog](https://github.com/portl4t/ts-lua/wiki/ChangeLog)
 
-###[ChangeLog](https://github.com/portl4t/ts-lua/wiki/FAQ)
+###[FAQ](https://github.com/portl4t/ts-lua/wiki/FAQ)
 
