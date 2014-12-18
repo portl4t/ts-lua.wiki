@@ -1540,7 +1540,7 @@ function do_remap()
 end
 ```
 
-See also [ts.http.resp_transform.set_downstream_bytes](tshttpresp_transformset_downstream_bytes)
+See also [ts.http.resp_transform.set_downstream_bytes](#tshttpresp_transformset_downstream_bytes)
 
 [TOP](#table-of-contents)
 
@@ -1581,7 +1581,7 @@ end
 
 Sometimes we want to set `Content-Length` header in client_response, and this function should be called before any real data is returned from the transform handler.
 
-See also [ts.http.resp_transform.get_upstream_bytes](tshttpresp_transformget_upstream_bytes)
+See also [ts.http.resp_transform.get_upstream_bytes](#tshttpresp_transformget_upstream_bytes)
 
 [TOP](#table-of-contents)
 
