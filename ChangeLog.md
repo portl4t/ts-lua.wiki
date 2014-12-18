@@ -1,9 +1,11 @@
 
 ## v0.1.5
 
-*) Change: refine transform handler.
+* Date: 2014-12-18
 
-*) Change: remove unused lua scripts.
+* Change: refine transform handler.
 
-*) Feature: inject number constants, such as TS_LUA_INT64_MAX.
+* Change: remove unused lua scripts.
+
+* Feature: inject number constants, such as TS_LUA_INT64_MAX.
 
