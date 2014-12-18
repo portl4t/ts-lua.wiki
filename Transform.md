@@ -10,4 +10,62 @@ If we want to set `Content-Length` in response header, we have to determine the 
 
 Sometimes we want to compute the output bytes based on the input bytes which can be retrieved by `ts.http.resp_transform.get_upstream_bytes`, however, this is not always true because we may get `TS_LUA_INT64_MAX` which indicates that we do not know how many bytes will be received from upstream at the beginning.
 
+Here are some examples:
+
+* 1. We want to append `abcdefg` at the end of the response body, we can insure `Content-Length` will be set correctly unless the response body was chunked.
+
+```lua
+function append_transform(data, eos)
+    if ts.ctx['cset'] == false then
+        local n = ts.http.resp_transform.get_upstream_bytes()
+        if n ~= TS_LUA_INT64_MAX then
+            ts.http.resp_transform.set_downstream_bytes(n+7)
+        end
+        ts.ctx['cset'] = true
+    end
+
+    if eos == 1 then
+        return string.upper(data)..'abcdefg', eos
+    else
+        return string.upper(data), eos
+    end
+end
+
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, append_transform)
+    ts.http.resp_cache_transformed(0)
+    ts.http.resp_cache_untransformed(1)
+    ts.ctx['cset'] = false
+    return 0
+end
+```
+
+Function `ts.http.resp_transform.get_upstream_bytes` will return `TS_LUA_INT64_MAX` if the response body was chunked.
+
+
+* 2. We want to append `abcdefg` at the end of the response body and set `Content-Length` correctly, suppose we got chunked response body here.
+
+```lua
+function append_transform(data, eos)
+
+    ts.ctx['reserved'] = ts.ctx['reserved'] .. data
+
+    if eos == 1 then
+        return ts.ctx['reserved'] ..'abcdefg', eos
+
+    else
+        return nil, eos
+    end
+end
+
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, append_transform)
+    ts.http.resp_cache_transformed(0)
+    ts.http.resp_cache_untransformed(1)
+    ts.ctx['reserved'] = ''
+    return 0
+end
+```
+
+As we can see, we will not return data from the transform handler unless there are no more input data from upstream, this will guarantee `Content-Length` will be set correctly.
 
