@@ -61,6 +61,7 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_response.header.HEADER](#tsclient_responseheaderheader)
     * [ts.client_response.get_headers](#tsclient_responseget_headers)
     * [ts.client_response.set_error_resp](#tsclient_responseset_error_resp)
+    * [Number constants](#number-constants)
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
     * [ts.http.resp_transform.get_upstream_bytes](#tshttpresp_transformget_upstream_bytes)
@@ -1443,6 +1444,22 @@ We will get the response like this:
 See also [ts.http.set_resp](#tshttpset_resp)
 
 [TOP](#table-of-contents)
+
+
+## Number constants
+**context:** global
+
+    TS_LUA_INT64_MAX
+    TS_LUA_INT64_MIN
+    TS_LUA_INT32_MAX
+    TS_LUA_INT32_MIN
+    TS_LUA_UINT32_MAX
+
+These constants are usually used in transform handler.
+
+[TOP](#table-of-contents)
+
+
 
 ## ts.http.resp_cache_transformed
 **syntax:** *ts.http.resp_cache_transformed(BOOL)*
