@@ -63,6 +63,8 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.client_response.set_error_resp](#tsclient_responseset_error_resp)
     * [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
     * [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
+    * [ts.http.resp_transform.get_upstream_bytes](#tshttpresp_transformget_upstream_bytes)
+    * [ts.http.resp_transform.set_downstream_bytes](#tshttpresp_transformset_downstream_bytes)
     * [ts.re.match](#tsrematch)
     * [ts.add_package_path](#tsadd_package_path)
     * [ts.add_package_cpath](#tsadd_package_cpath)
@@ -1478,7 +1480,7 @@ See also [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
 
 **context:** do_remap or later
 
-**description**: This function can be used to tell trafficserver whether to cache the untransformed data.
+**description:** This function can be used to tell trafficserver whether to cache the untransformed data.
 
 Here is an example:
 
@@ -1501,6 +1503,85 @@ end
 This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
 
 See also [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
+
+[TOP](#table-of-contents)
+
+## ts.http.resp_transform.get_upstream_bytes
+**syntax:** *ts.http.resp_transform.get_upstream_bytes()*
+
+**context:** transform handler
+
+**description:** This function can be used to retrive the total bytes to be received from the upstream.
+
+Here is an example:
+
+```lua
+function upper_transform(data, eos)
+    if ts.ctx['cset'] == false then
+        n = ts.http.resp_transform.get_upstream_bytes()
+        if n ~= TS_LUA_INT64_MAX then
+            ts.http.resp_transform.set_downstream_bytes(n+7)
+        end
+        ts.ctx['cset'] = true
+    end
+
+    if eos == 1 then
+        return string.upper(data)..'S.H.E.\n', eos
+    else
+        return string.upper(data), eos
+    end
+end
+
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+    ts.http.resp_cache_untransformed(1)
+    ts.ctx['cset'] = false
+    return 0
+end
+```
+
+See also [ts.http.resp_transform.set_downstream_bytes](tshttpresp_transformset_downstream_bytes)
+
+[TOP](#table-of-contents)
+
+## ts.http.resp_transform.set_downstream_bytes
+**syntax:** *ts.http.resp_transform.set_downstream_bytes(NUMBER)*
+
+**context:** transform handler
+
+**description:** This function can be used to set the total bytes to be sent to the downstream.
+
+Here is an example:
+
+```lua
+function corp_transform(data, eos)
+    if ts.ctx['cl'] == nil then
+        ts.http.resp_transform.set_downstream_bytes(10)
+        ts.ctx['cl'] = true
+    end
+    if data ~= nil then
+        ts.ctx['resp'] = ts.ctx['resp'] .. data
+    end
+
+    if string.len(ts.ctx['resp']) >= 10 then
+        return string.sub(ts.ctx['resp'], 1, 10), 1
+    else
+        return nil, eos
+    end
+end
+
+function do_remap()
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, corp_transform)
+    ts.http.resp_cache_transformed(0)
+    ts.http.resp_cache_untransformed(1)
+    ts.ctx['resp'] = ''
+    return 0
+end
+```
+
+Sometimes we want to set `Content-Length` header in client_response, and this function should be called before any real data is returned from the transform handler.
+
+See also [ts.http.resp_transform.get_upstream_bytes](tshttpresp_transformget_upstream_bytes)
 
 [TOP](#table-of-contents)
 
