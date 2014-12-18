@@ -1457,6 +1457,8 @@ See also [ts.http.set_resp](#tshttpset_resp)
 
 These constants are usually used in transform handler.
 
+These constants were first introduced in the `v0.1.5` release.
+
 [TOP](#table-of-contents)
 
 
@@ -1557,6 +1559,8 @@ function do_remap()
 end
 ```
 
+This feature was first introduced in the `v0.1.5` release.
+
 See also [ts.http.resp_transform.set_downstream_bytes](#tshttpresp_transformset_downstream_bytes)
 
 [TOP](#table-of-contents)
@@ -1597,6 +1601,8 @@ end
 ```
 
 Sometimes we want to set `Content-Length` header in client_response, and this function should be called before any real data is returned from the transform handler.
+
+This feature was first introduced in the `v0.1.5` release.
 
 See also [ts.http.resp_transform.get_upstream_bytes](#tshttpresp_transformget_upstream_bytes)
 
