@@ -12,7 +12,7 @@ Sometimes we want to compute the output bytes based on the input bytes which can
 
 Here are some examples:
 
-* 1. We want to append `abcdefg` at the end of the response body, we can insure `Content-Length` will be set correctly unless the response body was chunked.
+* 1. We want to append `abcdefg` at the end of the response body, we can insure `Content-Length` will be set correctly unless the we got chunked response body from origin server.
 
 ```lua
 function append_transform(data, eos)
@@ -40,7 +40,7 @@ function do_remap()
 end
 ```
 
-Function `ts.http.resp_transform.get_upstream_bytes` will return `TS_LUA_INT64_MAX` if the response body was chunked.
+Function `ts.http.resp_transform.get_upstream_bytes` will return `TS_LUA_INT64_MAX` if we got chunked response body from origin server.
 
 
 * 2. We want to append `abcdefg` at the end of the response body and set `Content-Length` correctly, suppose we got chunked response body here.
