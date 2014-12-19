@@ -59,7 +59,7 @@ function do_replace(str)
     return newstr
 end
 
-function append_transform(data, eos)
+function replace_transform(data, eos)
     ts.ctx['reserved'] = ts.ctx['reserved'] .. data
     if eos == 1 then
         local repl = do_replace(ts.ctx['reserved'])
@@ -70,7 +70,7 @@ function append_transform(data, eos)
 end
 
 function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, append_transform)
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, replace_transform)
     ts.http.resp_cache_transformed(0)
     ts.http.resp_cache_untransformed(1)
     ts.ctx['reserved'] = ''
