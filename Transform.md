@@ -43,13 +43,27 @@ end
 Function `ts.http.resp_transform.get_upstream_bytes` will return `TS_LUA_INT64_MAX` if we got chunked response body from origin server.
 
 
-* 2. We want to append `abcdefg` at the end of the response body and set `Content-Length` correctly, suppose we got chunked response body here.
+* 2. We want to replace `abcdef` with `1234567` in the response body and set `Content-Length` correctly unless we got chunked response body from origin server.
 
 ```lua
+function do_replace(str)
+   local newstr = ''
+   local a, b, c = string.find(str, 'abcdef')
+   while a ~= nil
+   do
+        newstr = newstr .. string.sub(str, 1, a-1) .. '1234567'
+        str = string.sub(str, b+1)
+        a, b, c = string.find(str, 'abcdef')
+    end
+    newstr = newstr .. str
+    return newstr
+end
+
 function append_transform(data, eos)
     ts.ctx['reserved'] = ts.ctx['reserved'] .. data
     if eos == 1 then
-        return ts.ctx['reserved'] ..'abcdefg', eos
+        local repl = do_replace(ts.ctx['reserved'])
+        return repl, eos
     else
         return nil, eos
     end
@@ -64,7 +78,7 @@ function do_remap()
 end
 ```
 
-As we can see, we will not return data from the transform handler unless there are no more input data from upstream, this will guarantee `Content-Length` will be set correctly.
+As we can see, we will not return data from the transform handler unless there are no more input data from upstream, this will guarantee `Content-Length` will be set correctly unless we got chunked response body from origin server.
 
 
 * 3. We want to replace the response body with `abcdefg`
@@ -82,5 +96,5 @@ function do_remap()
 end
 ```
 
-The transform handler will be called only once here and `Content-Length` will be set correctly.
+The transform handler will be called only once here and `Content-Length` will be set correctly unless we got chunked response body from origin server.
 
