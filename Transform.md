@@ -98,3 +98,6 @@ end
 
 The transform handler will be called only once here and `Content-Length` will be set correctly unless we got chunked response body from origin server.
 
+### Notice
+Fact, we may want to set `Content-Length` correctly in example 2 and 3 even the orgin server issues chunked response body, because we write down only once in the transform handler and the size of the body can be ensured. This can be done by applying this patch [TS-3252](https://issues.apache.org/jira/browse/TS-3252)
+
