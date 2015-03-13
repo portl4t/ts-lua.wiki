@@ -1860,11 +1860,11 @@ See also [ts.escape_uri](#tsescape_uri)
 [TOP](#table-of-contents)
 
 ## ts.fetch
-**syntax:** *ts.fetch(url, table?)*
+**syntax:** *res = ts.fetch(url, table?)*
 
 **context:** after do_remap
 
-**description:** Issues a synchronous but still non-block http request with the `url` and the optinal table.
+**description:** Issues a synchronous but still non-block http request with the `url` and the optinal `table`.
 
 Returns a Lua table with three slots (res.status, res.header, res.body, and res.truncated).
 
@@ -1872,7 +1872,7 @@ Returns a Lua table with three slots (res.status, res.header, res.body, and res.
 
 `res.header` holds the response header table.
 
-`res.body` holds the response body which may be truncated, you need to check `res.truncated` to see if the data is truncated.
+`res.body` holds the response body which may be truncated, you need to check res.truncated to see if the data is truncated.
 
 Here is a basic example:
 
@@ -1899,11 +1899,15 @@ end
 We can set the optional table with serveral members:
 
 `header` holds the request header table.
+
 `method` holds the request method. The default method is 'GET'.
+
 `body` holds the request body.
+
 `cliaddr` holds the request client address in `ip:port` form. The default cliaddr is '127.0.0.1:33333'
 
 Issuing a post request:
+
 ```lua
 res = ts.fetch('http://xx.com/foo', {method = 'POST', body = 'hello world'})
 
@@ -1912,6 +1916,7 @@ res = ts.fetch('http://xx.com/foo', {method = 'POST', body = 'hello world'})
 This method was first introduced in the `v0.1.6` release.
 
 See also [ts.fetch_multi](#tsfetch_multi)
+
 [TOP](#table-of-contents)
 
 ## ts.intercept
