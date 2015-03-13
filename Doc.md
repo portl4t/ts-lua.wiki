@@ -35,6 +35,7 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.http.set_cache_url](#tshttpset_cache_url)
     * [ts.http.set_resp](#tshttpset_resp)
     * [ts.http.redirect](#tshttpredirect)
+    * [ts.http.is_internal_request](#tshttpis_internal_request)
     * [ts.http.get_cache_lookup_status](#tshttpget_cache_lookup_status)
     * [ts.http.set_cache_lookup_status](#tshttpset_cache_lookup_status)
     * [Http cache lookup status constants](#http-cache-lookup-status-constants)
@@ -780,6 +781,28 @@ We will get the response like this:
     ...
 
 See also [ts.http.set_resp](#tshttpset_resp)
+
+[TOP](#table-of-contents)
+
+## ts.http.is_internal_request
+**syntax:** *ts.http.is_internal_request()*
+
+**context:** do_remap or later
+
+**description:** This function can be used to indicate whether current request is an internal request(issued by fetch or sth). 1 means true, otherwise 0.
+
+Here is an example:
+
+```lua
+function do_remap()
+    local inner = ts.http.is_internal_request()
+    if inner ~= 0 then
+        print('Internal request.')
+    else
+        print('Not internal request.')
+    end
+end
+```
 
 [TOP](#table-of-contents)
 
