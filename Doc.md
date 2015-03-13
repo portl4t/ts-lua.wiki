@@ -112,7 +112,7 @@ This module is under active development and is production ready.
 [TOP](#table-of-contents)
 
 ## Version
-This document describes ts-lua [v0.1.0](https://github.com/portl4t/ts-lua/tags) released on 16 March 2014.
+This document describes ts-lua [v0.1.6](https://github.com/portl4t/ts-lua/tags) released on 13 March 2015.
 
 [TOP](#table-of-contents)
 
