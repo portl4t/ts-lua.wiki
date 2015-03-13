@@ -1974,11 +1974,11 @@ See also [ts.fetch](#tsfetch) [ts.http.is_internal_request](#tshttpis_internal_r
 
 **context:** do_remap
 
-**description:** Intercepts the client request and processes it in FUNCTION with optinal params.
+**description:** Intercepts the client request and processes it in FUNCTION with optional params.
 
 We should construct the response for the client request, and the request will not be processed by other modules, like hostdb, cache, origin server...
 
-Intercept FUNCTION will be executed in a new lua_thread, so we can delivery optinal params from old lua_thread to new lua_thread if needed.
+Intercept FUNCTION will be executed in a new lua_thread, so we can delivery optional params from old lua_thread to new lua_thread if needed.
 
 Here is an example:
 
