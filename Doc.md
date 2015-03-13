@@ -816,6 +816,8 @@ function do_remap()
 end
 ```
 
+See also [ts.fetch](#tsfetch) [ts.fetch_multi](#tsfetch_multi)
+
 [TOP](#table-of-contents)
 
 ## ts.http.get_cache_lookup_status
@@ -1864,9 +1866,9 @@ See also [ts.escape_uri](#tsescape_uri)
 
 **context:** after do_remap
 
-**description:** Issues a synchronous but still non-block http request with the `url` and the optinal `table`.
+**description:** Issues a synchronous but still non-block http request with the `url` and the optional `table`.
 
-Returns a Lua table with three slots (res.status, res.header, res.body, and res.truncated).
+Returns a Lua table with serveral slots (res.status, res.header, res.body, and res.truncated).
 
 `res.status` holds the response status code.
 
@@ -1918,6 +1920,35 @@ This method was first introduced in the `v0.1.6` release.
 See also [ts.fetch_multi](#tsfetch_multi)
 
 [TOP](#table-of-contents)
+
+## ts.fetch_multi
+**syntax:** *vec = ts.fetch_multi({{url, table?}, {url, table?}, ...})*
+
+**context:** after do_remap
+
+Just like `ts.fetch`, but supports multiple http request running in parallel.
+
+This function will fetch all the urls specified by the input table and return a table which contain all the results in the same order.
+
+Here is an example:
+
+```lua
+local vec = ts.fetch_multi({
+                {'http://xx.com/slayer'},
+                {'http://xx.com/am', {cliaddr = '192.168.1.19:35423'}},
+                {'http://xx.com/naga', {method = 'POST', body = 'hello world'}},
+            })
+for i = 1, #(vec) do
+    print(vec[i].status)
+end
+```
+
+This method was first introduced in the `v0.1.6` release.
+
+See also [ts.fetch](#tsfetch)
+
+[TOP](#table-of-contents)
+
 
 ## ts.intercept
 **syntax:** *ts.intercept(FUNCTION)*
