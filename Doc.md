@@ -76,6 +76,8 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.sha1_bin](#tssha1_bin)
     * [ts.escape_uri](#tsescape_uri)
     * [ts.unescape_uri](#tsunescape_uri)
+    * [ts.fetch](#tsfetch)
+    * [ts.fetch_multi](#tsfetch_multi)
     * [ts.intercept](#tsintercept)
     * [ts.server_intercept](#tsserver_intercept)
     * [ts.say](#tssay)
@@ -135,12 +137,13 @@ end
 
 ```lua
 local APPEND_DATA = 'TAIL\n'
+local APPEND_SIZE = string.len(APPEND_DATA)
 
 function append_transform(data, eos)
     if ts.ctx['len_set'] == nil then
         local sz = ts.http.resp_transform.get_upstream_bytes()
         if sz ~= TS_LUA_INT64_MAX then
-            ts.http.resp_transform.set_downstream_bytes(sz + string.len(APPEND_DATA))
+            ts.http.resp_transform.set_downstream_bytes(sz + APPEND_SIZE)
         end
         ts.ctx['len_set'] = true
     end
@@ -1854,6 +1857,61 @@ This method was first introduced in the `v0.1.4` release.
 
 See also [ts.escape_uri](#tsescape_uri)
 
+[TOP](#table-of-contents)
+
+## ts.fetch
+**syntax:** *ts.fetch(url, table?)*
+
+**context:** after do_remap
+
+**description:** Issues a synchronous but still non-block http request with the `url` and the optinal table.
+
+Returns a Lua table with three slots (res.status, res.header, res.body, and res.truncated).
+
+`res.status` holds the response status code.
+
+`res.header` holds the response header table.
+
+`res.body` holds the response body which may be truncated, you need to check `res.truncated` to see if the data is truncated.
+
+Here is a basic example:
+
+```lua
+function post_remap()
+    local url = string.format('http://%s/foo.txt', ts.ctx['host'])
+    local res = ts.fetch(url)
+    if res.status == 200 then
+        print(res.body)
+    end
+end
+
+function do_remap()
+    local inner = ts.http.is_internal_request()
+    if inner ~= 0 then
+        return 0
+    end
+    local host = ts.client_request.header['Host']
+    ts.ctx['host'] = host
+    ts.hook(TS_LUA_HOOK_POST_REMAP, post_remap)
+end
+```
+
+We can set the optional table with serveral members:
+
+`header` holds the request header table.
+`method` holds the request method. The default method is 'GET'.
+`body` holds the request body.
+`cliaddr` holds the request client address in `ip:port` form. The default cliaddr is '127.0.0.1:33333'
+
+Issuing a post request:
+```lua
+res = ts.fetch('http://xx.com/foo', {method = 'POST', body = 'hello world'})
+
+```
+
+This method was first introduced in the `v0.1.6` release.
+
+See also [ts.fetch_multi](#tsfetch_multi)
 [TOP](#table-of-contents)
 
 ## ts.intercept
