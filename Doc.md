@@ -154,26 +154,12 @@ end
 **test_ransform.lua**
 
 ```lua
-local APPEND_DATA = 'TAIL\n'
-local APPEND_SIZE = string.len(APPEND_DATA)
-
-function append_transform(data, eos)
-    if ts.ctx['len_set'] == nil then
-        local sz = ts.http.resp_transform.get_upstream_bytes()
-        if sz ~= TS_LUA_INT64_MAX then
-            ts.http.resp_transform.set_downstream_bytes(sz + APPEND_SIZE)
-        end
-        ts.ctx['len_set'] = true
-    end
-    if eos == 1 then
-        return data .. APPEND_DATA, eos
-    else
-        return data, eos
-    end
+function upper_transform(data, eos)
+    return string.upper(data), eos
 end
 
 function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, append_transform)
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
     ts.http.resp_cache_transformed(0)
     ts.http.resp_cache_untransformed(1)
     return 0
@@ -1525,24 +1511,6 @@ These constants were first introduced in the `v0.1.5` release.
 
 **description**: This function can be used to tell trafficserver whether to cache the transformed data.
 
-Here is an example:
-
-```lua
-function upper_transform(data, eos)
-    if eos == 1 then
-        return string.upper(data)..'S.H.E.\n', eos
-    else
-        return string.upper(data), eos
-    end
-end
-
-function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
-    ts.http.resp_cache_transformed(0)
-    return 0
-end
-```
-
 This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
 
 See also [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
@@ -1555,24 +1523,6 @@ See also [ts.http.resp_cache_untransformed](#tshttpresp_cache_untransformed)
 **context:** do_remap or later
 
 **description:** This function can be used to tell trafficserver whether to cache the untransformed data.
-
-Here is an example:
-
-```lua
-function upper_transform(data, eos)
-    if eos == 1 then
-        return string.upper(data)..'S.H.E.\n', eos
-    else
-        return string.upper(data), eos
-    end
-end
-
-function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
-    ts.http.resp_cache_untransformed(1)
-    return 0
-end
-```
 
 This function is usually called after we hook TS_LUA_RESPONSE_TRANSFORM.
 
@@ -1590,26 +1540,28 @@ See also [ts.http.resp_cache_transformed](#tshttpresp_cache_transformed)
 Here is an example:
 
 ```lua
-function upper_transform(data, eos)
-    if ts.ctx['cset'] == false then
-        n = ts.http.resp_transform.get_upstream_bytes()
-        if n ~= TS_LUA_INT64_MAX then
-            ts.http.resp_transform.set_downstream_bytes(n+7)
-        end
-        ts.ctx['cset'] = true
-    end
+local APPEND_DATA = 'TAIL\n'
+local APPEND_SIZE = string.len(APPEND_DATA)
 
+function append_transform(data, eos)
+    if ts.ctx['len_set'] == nil then
+        local sz = ts.http.resp_transform.get_upstream_bytes()
+        if sz ~= TS_LUA_INT64_MAX then
+            ts.http.resp_transform.set_downstream_bytes(sz + APPEND_SIZE)
+        end
+        ts.ctx['len_set'] = true
+    end
     if eos == 1 then
-        return string.upper(data)..'S.H.E.\n', eos
+        return data .. APPEND_DATA, eos
     else
-        return string.upper(data), eos
+        return data, eos
     end
 end
 
 function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, append_transform)
+    ts.http.resp_cache_transformed(0)
     ts.http.resp_cache_untransformed(1)
-    ts.ctx['cset'] = false
     return 0
 end
 ```
@@ -1626,34 +1578,6 @@ See also [ts.http.resp_transform.set_downstream_bytes](#tshttpresp_transformset_
 **context:** transform handler
 
 **description:** This function can be used to set the total bytes to be sent to the downstream.
-
-Here is an example:
-
-```lua
-function corp_transform(data, eos)
-    if ts.ctx['cl'] == nil then
-        ts.http.resp_transform.set_downstream_bytes(10)
-        ts.ctx['cl'] = true
-    end
-    if data ~= nil then
-        ts.ctx['resp'] = ts.ctx['resp'] .. data
-    end
-
-    if string.len(ts.ctx['resp']) >= 10 then
-        return string.sub(ts.ctx['resp'], 1, 10), 1
-    else
-        return nil, eos
-    end
-end
-
-function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, corp_transform)
-    ts.http.resp_cache_transformed(0)
-    ts.http.resp_cache_untransformed(1)
-    ts.ctx['resp'] = ''
-    return 0
-end
-```
 
 Sometimes we want to set `Content-Length` header in client_response, and this function should be called before any real data is returned from the transform handler.
 
