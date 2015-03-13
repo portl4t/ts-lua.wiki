@@ -78,8 +78,8 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.unescape_uri](#tsunescape_uri)
     * [ts.fetch](#tsfetch)
     * [ts.fetch_multi](#tsfetch_multi)
-    * [ts.intercept](#tsintercept)
-    * [ts.server_intercept](#tsserver_intercept)
+    * [ts.http.intercept](#tshttpintercept)
+    * [ts.http.server_intercept](#tshttpserver_intercept)
     * [ts.say](#tssay)
     * [ts.flush](#tsflush)
     * [ts.sleep](#tssleep)
@@ -130,6 +130,24 @@ function do_remap()
     ts.ctx['rhost'] = string.reverse(req_host)
     ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
     return 0
+end
+```
+
+**test_sleep.lua**
+
+```lua
+function send_response()
+    ts.client_response.header['Hello'] = ts.ctx['hello']
+    ts.sleep(3)
+end
+
+function read_response()
+    ts.sleep(3)
+end
+
+function do_remap()
+    ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
 end
 ```
 
@@ -1926,7 +1944,7 @@ See also [ts.fetch_multi](#tsfetch_multi)
 
 **context:** after do_remap
 
-Just like `ts.fetch`, but supports multiple http request running in parallel.
+Just like `ts.fetch`, but supports multiple http requests running in parallel.
 
 This function will fetch all the urls specified by the input table and return a table which contain all the results in the same order.
 
@@ -1938,6 +1956,7 @@ local vec = ts.fetch_multi({
                 {'http://xx.com/am', {cliaddr = '192.168.1.19:35423'}},
                 {'http://xx.com/naga', {method = 'POST', body = 'hello world'}},
             })
+
 for i = 1, #(vec) do
     print(vec[i].status)
 end
@@ -1950,21 +1969,23 @@ See also [ts.fetch](#tsfetch)
 [TOP](#table-of-contents)
 
 
-## ts.intercept
-**syntax:** *ts.intercept(FUNCTION)*
+## ts.http.intercept
+**syntax:** *ts.http.intercept(FUNCTION, param1?, param2?, ...)*
 
 **context:** do_remap
 
-**description:** Intercepts the client request and processes it in FUNCTION.
+**description:** Intercepts the client request and processes it in FUNCTION with optinal params.
 
 We should construct the response for the client request, and the request will not be processed by other modules, like hostdb, cache, origin server...
+
+Intercept FUNCTION will be executed in a new lua_thread, so we can delivery optinal params from old lua_thread to new lua_thread if needed.
 
 Here is an example:
 
 ```lua
 require 'os'
 
-function send_data()
+function send_data(dstr)
     local nt = os.time()..' Zheng.\n'
     local resp =  'HTTP/1.0 200 OK\r\n' ..
                   'Server: ATS/3.2.0\r\n' ..
@@ -1975,11 +1996,13 @@ function send_data()
                   'Cache-Control: max-age=7200\r\n' ..
                   'Accept-Ranges: bytes\r\n\r\n' ..
                   nt
+
+    print(dstr)
     ts.say(resp)
 end
 
 function do_remap()
-    ts.http.intercept(send_data)
+    ts.http.intercept(send_data, 'hello world')
     return 0
 end
 ```
@@ -1999,9 +2022,24 @@ Then we will get the response like this:
 
     1395145392 Zheng.
 
-See also [ts.server_intercept](#tsserver_intercept)
+See also [ts.http.server_intercept](#tshttpserver_intercept)
 
 [TOP](#table-of-contents)
+
+
+## ts.http.server_intercept
+**syntax:** *ts.http.server_intercept(FUNCTION, param1?, param2?, ...)*
+
+**context:** do_remap
+
+**description:** Intercepts the server request and acts as the origin server.
+
+Just like `ts.http.intercept`, but this function will intercept the server request, and we can acts as the origin server in `FUNCTION`.
+
+See also [ts.http.intercept](#tshttpintercept)
+
+[TOP](#table-of-contents)
+
 
 ## ts.say
 **syntax:** *ts.say(data)*
@@ -2010,7 +2048,7 @@ See also [ts.server_intercept](#tsserver_intercept)
 
 **description:** Write response to ATS within intercept or server_intercept.
 
-See also [ts.intercept](#tsintercept)
+See also [ts.http.intercept](#tshttpintercept)
 
 [TOP](#table-of-contents)
 
@@ -2075,7 +2113,7 @@ We will get the response like this:
 ## ts.sleep
 **syntax:** *ts.sleep(sec)*
 
-**context:** *intercept or server_intercept*
+**context:** *after do_remap*
 
 **description:** Sleeps for the specified seconds without blocking.
 
@@ -2084,77 +2122,19 @@ Behind the scene, this method makes use of the ATS event model.
 Here is an example:
 
 ```lua
-require 'os'
+function send_response()
+    ts.sleep(1)
+end
 
-function send_data()
-    local nt = os.time()..' Zheng.\n'
-    local resp =  'HTTP/1.0 200 OK\r\n' ..
-                  'Server: ATS/3.2.0\r\n' ..
-                  'Content-Type: text/plain\r\n' ..
-                  'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n\r\n' ..
-                  nt
-    ts.sleep(3)
-    ts.say(resp)
+function read_response()
+    ts.sleep(1)
 end
 
 function do_remap()
-    ts.http.intercept(send_data)
-    return 0
+    ts.hook(TS_LUA_HOOK_READ_RESPONSE_HDR, read_response)
+    ts.hook(TS_LUA_HOOK_SEND_RESPONSE_HDR, send_response)
 end
 ```
-
-[TOP](#table-of-contents)
-
-## ts.server_intercept
-**syntax:** *ts.server_intercept(FUNCTION)*
-
-**context:** do_remap
-
-**description:** Intercepts the server request and acts as the origin server.
-
-We should construct the response for the server request, so the request will be processed within FUNCTION in case of miss for the cache lookup.
-
-Here is an example:
-
-```lua
-require 'os'
-
-function send_data()
-    local nt = os.time()..' Zheng.\n'
-    local resp =  'HTTP/1.0 200 OK\r\n' ..
-                  'Server: ATS/3.2.0\r\n' ..
-                  'Content-Type: text/plain\r\n' ..
-                  'Content-Length: ' .. string.format('%d', string.len(nt)) .. '\r\n' ..
-                  'Last-Modified: ' .. os.date("%a, %d %b %Y %H:%M:%S GMT", os.time()) .. '\r\n' ..
-                  'Connection: keep-alive\r\n' ..
-                  'Cache-Control: max-age=7200\r\n' ..
-                  'Accept-Ranges: bytes\r\n\r\n' ..
-                  nt
-    ts.say(resp)
-end
-
-function do_remap()
-    ts.http.server_intercept(send_data)
-    return 0
-end
-```
-
-Then we will get the response like this:
-
-    HTTP/1.1 200 OK
-    Server: ATS/5.0.0
-    Content-Type: text/plain
-    Content-Length: 18
-    Last-Modified: Tue, 18 Mar 2014 08:23:12 GMT
-    Cache-Control: max-age=7200
-    Accept-Ranges: bytes
-    Date: Tue, 18 Mar 2014 12:23:12 GMT
-    Age: 1890
-    Connection: keep-alive
-
-    1395145392 Zheng.
-
-See also [ts.intercept](#tsintercept)
 
 [TOP](#table-of-contents)
 
