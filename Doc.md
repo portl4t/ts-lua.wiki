@@ -1935,7 +1935,7 @@ res = ts.fetch('http://xx.com/foo', {method = 'POST', body = 'hello world'})
 
 This method was first introduced in the `v0.1.6` release.
 
-See also [ts.fetch_multi](#tsfetch_multi)
+See also [ts.fetch_multi](#tsfetch_multi) [ts.http.is_internal_request](#tshttpis_internal_request)
 
 [TOP](#table-of-contents)
 
@@ -1964,7 +1964,7 @@ end
 
 This method was first introduced in the `v0.1.6` release.
 
-See also [ts.fetch](#tsfetch)
+See also [ts.fetch](#tsfetch) [ts.http.is_internal_request](#tshttpis_internal_request)
 
 [TOP](#table-of-contents)
 
@@ -2521,7 +2521,6 @@ See also [ts.shared.DICT](#tsshareddict)
 [TOP](#table-of-contents)
 
 ## Todo
-* ts.fetch
 * ts.cache_xxx
 * [support lua-5.2](https://github.com/portl4t/ts-lua/wiki/support-Lua-5.2)
 
