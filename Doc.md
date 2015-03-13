@@ -134,16 +134,25 @@ end
 **test_ransform.lua**
 
 ```lua
-function upper_transform(data, eos)
+local APPEND_DATA = 'TAIL\n'
+
+function append_transform(data, eos)
+    if ts.ctx['len_set'] == nil then
+        local sz = ts.http.resp_transform.get_upstream_bytes()
+        if sz ~= TS_LUA_INT64_MAX then
+            ts.http.resp_transform.set_downstream_bytes(sz + string.len(APPEND_DATA))
+        end
+        ts.ctx['len_set'] = true
+    end
     if eos == 1 then
-        return string.upper(data)..'S.H.E.\n', eos
+        return data .. APPEND_DATA, eos
     else
-        return string.upper(data), eos
+        return data, eos
     end
 end
 
 function do_remap()
-    ts.hook(TS_LUA_RESPONSE_TRANSFORM, upper_transform)
+    ts.hook(TS_LUA_RESPONSE_TRANSFORM, append_transform)
     ts.http.resp_cache_transformed(0)
     ts.http.resp_cache_untransformed(1)
     return 0
