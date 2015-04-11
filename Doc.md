@@ -2178,6 +2178,23 @@ See also [ts.cache_open](#tscache_open)
 
 Returns `true` if end-of-file is reached, otherwise `false`.
 
+Here is an example:
+```lua
+local rfd = ts.cache_open('http://foo.com/large.pdf', TS_LUA_CACHE_READ, 'uh')
+if rfd.hit then
+    while ts.cache_eof(rfd) ~= true do
+        d = ts.cache_read(rfd, 1024*1024*5)
+        if ts.cache_err(rfd) then
+            break
+        end
+        print(string.len(d))
+    end
+    ts.cache_close(rfd)
+else
+    print('miss')
+end
+```
+
 See also [ts.cache_open](#tscache_open)
 
 [TOP](#table-of-contents)
