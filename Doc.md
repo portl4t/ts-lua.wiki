@@ -2073,8 +2073,8 @@ end
 ## Cache operation constants
 **context:** global
 
-    TS_LUA_CACHE_READ(1)
-    TS_LUA_CACHE_WRITE(2)
+    TS_LUA_CACHE_READ (1)
+    TS_LUA_CACHE_WRITE (2)
 
 These constants are usually used in `ts.cache_open`.
 
@@ -2084,6 +2084,45 @@ See also [ts.cache_open](#tscache_open)
 
 [TOP](#table-of-contents)
 
+## ts.cache_open
+
+**syntax:** *fdt = ts.cache_open(keystr, OPERATION_MODE, option?)*
+
+**context:** *after do_remap*
+
+**description:** This function opens the cachevc whose name is the keystr and associateds a stream with it.
+
+param `OPERATION_MODE` indicates the cache operation type, can be TS_LUA_CACHE_READ or TS_LUA_CACHE_WRITE.
+
+param `option` is a string, each character has a meaning:
+
+    u      regard keystr as an url
+
+    h      regard the cache object as http data
+
+Returns a descriptor table with serveral slots.
+
+`fdt.hit` indicates whether the cache object is hit(only for TS_LUA_CACHE_READ).
+
+`fdt.size` indicates the cache object size(only for TS_LUA_CACHE_READ).
+
+Here is an example:
+
+```lua
+local rfd = ts.cache_open('transformer.txt', TS_LUA_CACHE_READ)
+if ts.cache_err(rfd) ~= true and rfd.hit
+then
+    d = ts.cache_read(rfd)
+    ts.cache_close(rfd)
+    print(d)
+else
+    print('miss')
+end
+```
+
+See also [ts.cache_read](#tscache_read) [ts.cache_write](#tscache_write) [ts.cache_err](#tscache_err)
+
+[TOP](#table-of-contents)
 
 ## ts.http.config_int_get
 **syntax:** *val = ts.http.config_int_get(CONFIG)*
