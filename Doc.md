@@ -2132,7 +2132,7 @@ See also [ts.cache_read](#tscache_read) [ts.cache_write](#tscache_write) [ts.cac
 
 **description:** This function reads cache data from descriptor table `fdt`.
 
-The param `size` indicates how much data to read.
+The param `size` indicates how many bytes to read.
 
 The function will return if enough data has been read. If an error occurs or the end-of-file is reached, the function also returns.
 
@@ -2142,13 +2142,15 @@ See also [ts.cache_write](#tscache_write) [ts.cache_err](#tscache_err)
 
 ## ts.cache_write
 
-**syntax:** *datastr = ts.cache_write(fdt, datastr, size?)*
+**syntax:** *num = ts.cache_write(fdt, datastr, size?)*
 
 **context:** after do_remap
 
 **description:** This function writes datastr to the descriptor table `fdt`.
 
-The param `size` indicates how much to write.
+The param `size` indicates how many bytes to write.
+
+Returns a number represents how many bytes have been writen.
 
 The function will return if enough data has been writen. If an error occurs, the function also returns.
 
