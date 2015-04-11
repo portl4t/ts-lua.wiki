@@ -2088,13 +2088,13 @@ See also [ts.cache_open](#tscache_open)
 
 **syntax:** *fdt = ts.cache_open(keystr, OPERATION_MODE, option?)*
 
-**context:** *after do_remap*
+**context:** after do_remap
 
 **description:** This function opens the cachevc whose name is the keystr and associateds a stream with it.
 
-param `OPERATION_MODE` indicates the cache operation type, can be TS_LUA_CACHE_READ or TS_LUA_CACHE_WRITE.
+The param `OPERATION_MODE` indicates the cache operation type, can be TS_LUA_CACHE_READ or TS_LUA_CACHE_WRITE.
 
-param `option` is a string, each character has a meaning:
+The param `option` is a string, each character has a meaning:
 
     u      regard keystr as an url
 
@@ -2121,6 +2121,78 @@ end
 ```
 
 See also [ts.cache_read](#tscache_read) [ts.cache_write](#tscache_write) [ts.cache_err](#tscache_err)
+
+[TOP](#table-of-contents)
+
+## ts.cache_read
+
+**syntax:** *datastr = ts.cache_read(fdt, size?)*
+
+**context:** after do_remap
+
+**description:** This function reads cache data from descriptor table `fdt`.
+
+The param `size` indicates how much data to read.
+
+The function will return if enough data has been read. If an error occurs or the end-of-file is reached, the function also returns.
+
+See also [ts.cache_write](#tscache_write) [ts.cache_err](#tscache_err)
+
+[TOP](#table-of-contents)
+
+## ts.cache_write
+
+**syntax:** *datastr = ts.cache_write(fdt, datastr, size?)*
+
+**context:** after do_remap
+
+**description:** This function writes datastr to the descriptor table `fdt`.
+
+The param `size` indicates how much to write.
+
+The function will return if enough data has been writen. If an error occurs, the function also returns.
+
+See also [ts.cache_read](#tscache_read) [ts.cache_err](#tscache_err)
+
+[TOP](#table-of-contents)
+
+## ts.cache_close
+
+**syntax:** *ts.cache_close(fdt)*
+
+**context:** after do_remap
+
+**description:** This function close the descriptor table `fdt`.
+
+See also [ts.cache_open](#tscache_open)
+
+[TOP](#table-of-contents)
+
+## ts.cache_eof
+
+**syntax:** *res = ts.cache_eof(fdt)*
+
+**context:** after do_remap
+
+**description:** This function indicates whether end-of-file is reached. The descriptor table `fdt` should be opened for read.
+
+Returns `true` if end-of-file is reached, otherwise `false`.
+
+See also [ts.cache_open](#tscache_open)
+
+[TOP](#table-of-contents)
+
+## ts.cache_err
+
+**syntax:** *res = ts.cache_err(fdt)*
+
+**context:** after do_remap
+
+**description:** This function indicates whether error exists.
+
+Returns `true` if an error occurs, otherwise `false`.
+
+See also [ts.cache_open](#tscache_open)
 
 [TOP](#table-of-contents)
 
