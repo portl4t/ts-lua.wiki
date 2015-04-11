@@ -2152,6 +2152,14 @@ The param `size` indicates how much to write.
 
 The function will return if enough data has been writen. If an error occurs, the function also returns.
 
+Here is an example:
+```lua
+local fd = ts.cache_open('transformer.txt', TS_LUA_CACHE_WRITE)
+local n = ts.cache_write(fd, 'Optimus Prime.')
+print(string.format('write %d bytes', n))
+ts.cache_close(fd)
+```
+
 See also [ts.cache_read](#tscache_read) [ts.cache_err](#tscache_err)
 
 [TOP](#table-of-contents)
