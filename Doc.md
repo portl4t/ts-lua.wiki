@@ -83,6 +83,14 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.say](#tssay)
     * [ts.flush](#tsflush)
     * [ts.sleep](#tssleep)
+    * [Cache operation constants](#cache-operation-constants)
+    * [ts.cache_open](#tscache_open)
+    * [ts.cache_read](#tscache_read)
+    * [ts.cache_write](#tscache_write)
+    * [ts.cache_close](#tscache_close)
+    * [ts.cache_eof](#tscache_eof)
+    * [ts.cache_err](#tscache_err)
+    * [ts.cache_remove](#tscache_remove)
     * [ts.http.config_int_set](#tshttpconfig_int_set)
     * [ts.http.config_int_get](#tshttpconfig_int_get)
     * [ts.http.config_float_set](#tshttpconfig_float_set)
@@ -2061,6 +2069,21 @@ end
 ```
 
 [TOP](#table-of-contents)
+
+## Cache operation constants
+**context:** global
+
+    TS_LUA_CACHE_READ(1)
+    TS_LUA_CACHE_WRITE(2)
+
+These constants are usually used in `ts.cache_open`.
+
+These constants were first introduced in the `v0.1.7` release.
+
+See also [ts.cache_open](#tscache_open)
+
+[TOP](#table-of-contents)
+
 
 ## ts.http.config_int_get
 **syntax:** *val = ts.http.config_int_get(CONFIG)*
