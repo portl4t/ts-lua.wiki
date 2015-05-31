@@ -1,4 +1,10 @@
 
+## v0.1.7
+
+* Date: 2015-05-31
+* Change: replace TSFetchSM with ts_fetcher.
+
+
 ## v0.1.6
 
 * Date: 2015-03-13
