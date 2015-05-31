@@ -2606,8 +2606,8 @@ See also [ts.shared.DICT](#tsshareddict)
 [TOP](#table-of-contents)
 
 ## Todo
-* ts.cache_xxx
-* [support lua-5.2](https://github.com/portl4t/ts-lua/wiki/support-Lua-5.2)
+* protocol
+* net socket
 
 [TOP](#table-of-contents)
 
