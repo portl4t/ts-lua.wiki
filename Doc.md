@@ -70,6 +70,8 @@ This module embeds Lua, via the standard Lua 5.1 interpreter, into Apache Traffi
     * [ts.re.match](#tsrematch)
     * [ts.add_package_path](#tsadd_package_path)
     * [ts.add_package_cpath](#tsadd_package_cpath)
+    * [ts.base64_encode](#tsbase64_encode)
+    * [ts.base64_decode](#tsbase64_decode)
     * [ts.md5](#tsmd5)
     * [ts.md5_bin](#tsmd5_bin)
     * [ts.sha1](#tssha1)
@@ -1681,6 +1683,48 @@ end
 ```
 
 This method was first introduced in the `v0.1.2` release.
+
+[TOP](#table-of-contents)
+
+
+## ts.base64_encode
+**syntax:** *newstr = ts.base64_encode(str)*
+
+**context:** global
+
+**description:** Encode a string using Base64.
+
+Here is an example:
+
+```lua
+function do_remap()
+    uri = ts.client_request.get_uri()
+    print(uri)                      -- /foo
+    print(ts.base64_encode(uri))    -- L2Zvbw==
+end
+```
+
+See also [ts.base64_decode](#tsbase64_decode)
+
+[TOP](#table-of-contents)
+
+
+## ts.base64_decode
+**syntax:** *newstr = ts.base64_decode(str)*
+
+**context:** global
+
+**description:** Decode a Base64 encoded string.
+
+Here is an example:
+
+```lua
+function do_remap()
+    print(ts.base64_decode('L2Zvbw=='))     -- /foo
+end
+```
+
+See also [ts.base64_encode](#tsbase64_encode)
 
 [TOP](#table-of-contents)
 
