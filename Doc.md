@@ -307,7 +307,7 @@ Here is an example:
 
 ```lua
 function send_response()
-    s.client_response.header['SHE'] = 'belief'
+    ts.client_response.header['SHE'] = 'belief'
 end
 
 function do_remap()
